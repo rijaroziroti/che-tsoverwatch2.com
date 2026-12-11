@@ -4,7 +4,6 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import sharp from 'sharp';
 import { fileURLToPath } from 'node:url';
 
 const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
@@ -62,15 +61,30 @@ const compressTargets = [
   path.join(dist, 'images', 'ow2-round-logo.png'),
 ];
 
-for (const file of compressTargets) {
-  if (!fs.existsSync(file)) continue;
-  const before = fs.statSync(file).size;
-  if (before < 120_000) continue;
-  const buf = await sharp(file).png({ compressionLevel: 9, palette: true, quality: 80 }).toBuffer();
-  if (buf.length < before) {
-    fs.writeFileSync(file, buf);
-    saved += before - buf.length;
+let sharp;
+try {
+  sharp = (await import('sharp')).default;
+} catch {
+  sharp = null;
+}
+
+if (sharp) {
+  for (const file of compressTargets) {
+    if (!fs.existsSync(file)) continue;
+    const before = fs.statSync(file).size;
+    if (before < 120_000) continue;
+    try {
+      const buf = await sharp(file).png({ compressionLevel: 9, palette: true, quality: 80 }).toBuffer();
+      if (buf.length < before) {
+        fs.writeFileSync(file, buf);
+        saved += before - buf.length;
+      }
+    } catch (err) {
+      console.warn(`PNG compress skipped for ${path.relative(dist, file)}: ${err.message}`);
+    }
   }
+} else {
+  console.warn('prune-dist-static-assets: sharp unavailable; skipped PNG recompression.');
 }
 
 console.log(

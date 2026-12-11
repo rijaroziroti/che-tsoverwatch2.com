@@ -1,5 +1,13 @@
 # Deploy cheatsoverwatch2.com (Cloudflare Worker)
 
+## Cloudflare Workers build (Git)
+
+In **Workers Builds → Settings → Build**, set:
+
+- **Node version:** `22` (or add repo file `.nvmrc` / `.node-version`)
+
+The production build must **not** use Node 24 with a broken `sharp` native bind—this project pins Node 22 and skips `sharp` when images are already in git.
+
 ## Environment variables (Production)
 
 Set in **Cloudflare dashboard → Workers & Pages → cheatsoverwatch2-net → Settings → Variables and secrets**:
