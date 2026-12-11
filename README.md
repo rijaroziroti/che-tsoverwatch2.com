@@ -11,6 +11,14 @@ npm run dev
 
 Dev URL: **http://localhost:4321/** (`astro.config.mjs`).
 
+Run commands from the **repository root** (this folder), not a nested copy.
+
+**Troubleshooting**
+
+- Blank page or **404** on `:4321` — a stuck dev server is often the cause. Run `npm run dev` again (`--force` replaces it), or `npm run dev:stop` then `npm run dev`.
+- **`npm run preview`** / **`npm start`** need a build first: `npm run build`, then preview (port **4321** by default) or `npm start` (port **3000**, serves `dist/`).
+- Use **Node 22** when possible (see `.nvmrc`); Node 24+ can break `sharp` during `npm run build`, but `npm run dev` does not need sharp.
+
 ## Build & QA
 
 ```bash

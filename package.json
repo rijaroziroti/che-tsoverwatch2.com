@@ -6,7 +6,8 @@
     "node": "22.x"
   },
   "scripts": {
-    "dev": "astro dev --host --port 4321",
+    "dev": "astro dev --host --port 4321 --force",
+    "dev:stop": "astro dev stop",
     "build": "node scripts/write-redirects.mjs && node scripts/prepare-indexnow-key.mjs && node scripts/fetch-ow2-library-images.mjs && node scripts/optimize-images.mjs && astro build && node scripts/prune-go-bridge.mjs && node scripts/prune-dist-images.mjs && node scripts/prune-legacy-blog-images.mjs && node scripts/prune-dist-static-assets.mjs && node scripts/finalize-sitemap.mjs && node scripts/indexnow.mjs",
     "preview": "astro preview --host 0.0.0.0",
     "start": "node scripts/serve.mjs",
