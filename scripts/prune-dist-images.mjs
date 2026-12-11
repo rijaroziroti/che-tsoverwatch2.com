@@ -3,6 +3,14 @@ import path from 'node:path';
 
 /** Drop source PNGs from dist — pages serve WebP variants only. */
 const distImages = path.resolve('dist/images');
+
+/** Brand/UI PNGs linked from HTML, manifest, or favicon.svg — never prune. */
+const KEEP_PNG = new Set([
+  'ow-mark-transparent.png',
+  'ow2-logo.png',
+  'ow2-round-logo.png',
+]);
+
 let removed = 0;
 let bytes = 0;
 
@@ -15,7 +23,8 @@ function walk(dir) {
       continue;
     }
     if (!/\.png$/i.test(entry.name)) continue;
-    // Keep brand/favicon-sized assets if any land under images; gameplay/blog sources go.
+    if (KEEP_PNG.has(entry.name)) continue;
+    // Large gameplay/blog source PNGs (WebP variants ship instead).
     const stat = fs.statSync(full);
     if (stat.size < 80_000) continue;
     bytes += stat.size;

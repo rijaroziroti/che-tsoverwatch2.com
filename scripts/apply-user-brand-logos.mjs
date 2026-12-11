@@ -44,7 +44,10 @@ async function processMark() {
   }
   const transparent = path.join(pub, 'images', 'ow-mark-transparent.png');
   fs.mkdirSync(path.dirname(transparent), { recursive: true });
-  await writePngFromRgba(transparent, data, width, height, sharp);
+  await sharp(data, { raw: { width, height, channels: 4 } })
+    .resize(256, 256, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png({ compressionLevel: 9, palette: true, quality: 90 })
+    .toFile(transparent);
 
   const sizes = [
     [16, 'favicon-16.png'],

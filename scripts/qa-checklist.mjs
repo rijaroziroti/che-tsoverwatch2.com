@@ -50,6 +50,19 @@ if (!fs.existsSync(dist)) {
   else ok(`Whole build clean (${htmlPages.length} HTML pages in dist)`);
 }
 
+// 1b) Brand logos must survive post-build pruning (navbar + favicon/footer)
+const brandAssets = [
+  path.join(dist, 'images', 'nav-ow2-heroes.webp'),
+  path.join(dist, 'images', 'ow-mark-transparent.png'),
+  path.join(dist, 'favicon.ico'),
+];
+for (const file of brandAssets) {
+  if (!fs.existsSync(file)) fail('Brand logos in dist', `missing ${path.relative(root, file)}`);
+}
+if (!failures.some((f) => f.startsWith('Brand logos in dist'))) {
+  ok('Brand logos in dist (nav heroes webp + ow mark png + favicon.ico)');
+}
+
 // 2) robots.txt + sitemap
 const robotsPath = path.join(dist, 'robots.txt');
 const sitemapCandidates = [
