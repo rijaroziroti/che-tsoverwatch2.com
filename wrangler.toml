@@ -11,10 +11,7 @@ compatibility_date = "2026-10-26"
 [vars]
 INDEXNOW_HOST = "cheatsoverwatch2.com"
 
-[build]
-command = "npm run build"
-# INDEXNOW_KEY must be configured as an encrypted variable in the Cloudflare
-# project Settings → Environment variables (Production), not committed to git.
+# Build is run in CI before `wrangler deploy` — avoid double-build here (faster, clearer logs).
 
 [assets]
 directory = "./dist"

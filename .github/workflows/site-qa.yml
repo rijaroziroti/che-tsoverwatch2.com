@@ -21,4 +21,5 @@ jobs:
         env:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           INDEXNOW_HOST: cheatsoverwatch2.com
+          FORCE_OW2_FETCH: '0'
         run: npm run qa:full

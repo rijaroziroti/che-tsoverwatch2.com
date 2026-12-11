@@ -83,9 +83,17 @@ for (const [desc, paths] of descs) {
   }
 }
 
-const sm = fs.existsSync(path.join(dist, 'sitemap-0.xml'))
-  ? fs.readFileSync(path.join(dist, 'sitemap-0.xml'), 'utf8')
-  : '';
+function loadSitemapXml() {
+  const combined = ['sitemap-0.xml', 'sitemap-blog.xml', 'sitemap-pages.xml', 'sitemap-forum.xml'];
+  let xml = '';
+  for (const name of combined) {
+    const p = path.join(dist, name);
+    if (fs.existsSync(p)) xml += fs.readFileSync(p, 'utf8');
+  }
+  return xml;
+}
+
+const sm = loadSitemapXml();
 
 for (const { slug } of BLOG_SUPPORT_OF) {
   const htmlPath = path.join(dist, 'blog', slug, 'index.html');

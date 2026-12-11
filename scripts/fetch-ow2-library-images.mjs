@@ -3,7 +3,6 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import sharp from 'sharp';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -53,28 +52,41 @@ const FETCH = [
 
 fs.mkdirSync(blogDir, { recursive: true });
 
+function mastersPresent() {
+  return FETCH.every((item) => fs.existsSync(path.join(blogDir, `${item.id}.webp`)));
+}
+
 async function download(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${res.status} ${url}`);
   return Buffer.from(await res.arrayBuffer());
 }
 
-for (const item of FETCH) {
-  process.stdout.write(item.id);
-  const buf = await download(item.url);
-  const master = path.join(blogDir, `${item.id}.webp`);
-  await sharp(buf).webp({ quality: 82, effort: 6 }).toFile(master);
-  await sharp(buf)
-    .resize({ width: 1200, height: 630, fit: 'cover', position: 'centre' })
-    .webp({ quality: 78 })
-    .toFile(path.join(blogDir, `${item.id}-og.webp`));
-  for (const width of widths) {
+const forceFetch = process.env.FORCE_OW2_FETCH === '1';
+if (mastersPresent() && !forceFetch) {
+  console.log(
+    'OW2 blog masters already in public/images/blog; skipping Supabase fetch (set FORCE_OW2_FETCH=1 to refresh).',
+  );
+} else {
+  const { default: sharp } = await import('sharp');
+  for (const item of FETCH) {
+    process.stdout.write(item.id);
+    const buf = await download(item.url);
+    const master = path.join(blogDir, `${item.id}.webp`);
+    await sharp(buf).webp({ quality: 82, effort: 6 }).toFile(master);
     await sharp(buf)
-      .resize({ width, withoutEnlargement: true })
-      .webp({ quality: 68 })
-      .toFile(path.join(blogDir, `${item.id}-${width}.webp`));
+      .resize({ width: 1200, height: 630, fit: 'cover', position: 'centre' })
+      .webp({ quality: 78 })
+      .toFile(path.join(blogDir, `${item.id}-og.webp`));
+    for (const width of widths) {
+      await sharp(buf)
+        .resize({ width, withoutEnlargement: true })
+        .webp({ quality: 68 })
+        .toFile(path.join(blogDir, `${item.id}-${width}.webp`));
+    }
+    console.log(' ok');
   }
-  console.log(' ok');
+  console.log(`Fetched ${FETCH.length} OW2 library images from Supabase.`);
 }
 
 /** Drop every non-OW2-library file in blog/ (menus, rob2, urban-roam, etc.). */
@@ -86,4 +98,4 @@ for (const name of fs.readdirSync(blogDir)) {
   pruned++;
 }
 
-console.log(`Fetched ${FETCH.length} OW2 library images; pruned ${pruned} legacy rebrand file(s).`);
+console.log(`Pruned ${pruned} legacy rebrand blog image(s).`);
