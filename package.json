@@ -14,6 +14,7 @@
     "astro": "astro",
     "optimize:images": "node scripts/optimize-images.mjs",
     "media:ow2": "node scripts/fetch-ow2-library-images.mjs",
+    "brand:logos": "node scripts/apply-user-brand-logos.mjs",
     "qa": "node scripts/qa-checklist.mjs",
     "qa:full": "npm run build && node scripts/qa-checklist.mjs && node scripts/verify-site-seo.mjs && node scripts/audit-seo-duplicates.mjs && node scripts/audit-indexation.mjs && node scripts/audit-supporting-blogs.mjs",
     "verify:live": "node scripts/verify-live.mjs",

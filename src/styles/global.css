@@ -312,6 +312,11 @@ html.dark #why-us .why-compare-other-card :hover .icon-app {
   transition: transform 0.35s ease, filter 0.35s ease;
 }
 
+.nav-brand__mark--heroes {
+  object-fit: cover;
+  border-radius: 50%;
+}
+
 .nav-brand:hover .nav-brand__mark,
 .nav-brand:focus-visible .nav-brand__mark {
   transform: scale(1.06);

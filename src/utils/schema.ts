@@ -40,7 +40,7 @@ export function organizationSchema() {
     '@type': 'Organization',
     name: 'Overwatch 2 Cheats',
     url: `${SITE_ORIGIN}/`,
-    logo: `${SITE_ORIGIN}/images/ow2-round-logo.png`,
+    logo: `${SITE_ORIGIN}/images/ow-mark-transparent.png`,
     email: SUPPORT_EMAIL,
     ...(sameAs.length > 0 ? { sameAs } : {}),
     contactPoint: [
@@ -291,7 +291,7 @@ export function articleSchema(input: {
       url: `${SITE_ORIGIN}/`,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_ORIGIN}/images/ow2-round-logo.png`,
+        url: `${SITE_ORIGIN}/images/ow-mark-transparent.png`,
       },
     },
     mainEntityOfPage: {
