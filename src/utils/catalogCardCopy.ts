@@ -2,7 +2,7 @@
 export function catalogCardTitle(slug: string, fallback: string): string {
   switch (slug) {
     case 'elite':
-      return 'ROB RUN Cheats';
+      return 'Overwatch 2 Cheats';
     case 'hwid-spoofer':
       return 'HWID Spoofer';
     case 'ugc':
@@ -42,9 +42,9 @@ export function catalogCardDesc(slug: string, fallback: string): string {
     case 'elite':
       return 'ESP, soft aim, map overlay and PvP helpers in one suite.';
     case 'hwid-spoofer':
-      return 'Rotate hardware IDs after a Easy Anti-Cheat (EAC) flag.';
+      return 'Rotate hardware IDs after a Blizzard anti-cheat flag.';
     case 'ugc':
-      return 'Structured appeals for Steam holds and account bans.';
+      return 'Structured appeals for Battle.net holds and account bans.';
     case 'lite':
       return 'Player ESP, map overlay and FOV without aim assist.';
     case 'pro':

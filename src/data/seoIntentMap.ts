@@ -1,6 +1,6 @@
 /**
  * One primary URL per search intent — use on hub pages and internal linking.
- * Secondary URLs support the primary (many are noindex via blog `supportOf`).
+ * Secondary URLs support the primary; long-tail supporting blogs stay indexable with self-canonicals.
  */
 export interface SeoIntentRow {
   intent: string;
@@ -12,12 +12,12 @@ export interface SeoIntentRow {
 
 export const SEO_INTENT_MAP: SeoIntentRow[] = [
   {
-    intent: 'Buy / transactional ROB RUN cheats',
-    primaryPath: '/products/rob-run-cheats/',
+    intent: 'Buy / transactional Overwatch 2 cheats',
+    primaryPath: '/products/overwatch-2-cheats/',
     primaryLabel: 'Products hub',
     secondary: [
-      { path: '/products/rob-run-cheats/pro/', label: 'Pro soft aim' },
-      { path: '/products/rob-run-cheats/lite/', label: 'Lite ESP' },
+      { path: '/products/overwatch-2-cheats/pro/', label: 'Pro soft aim' },
+      { path: '/products/overwatch-2-cheats/lite/', label: 'Lite ESP' },
       { path: '/blog/buy-guide/', label: 'Buy guide' },
       { path: '/status/', label: 'Loader status' },
     ],
@@ -25,29 +25,29 @@ export const SEO_INTENT_MAP: SeoIntentRow[] = [
   },
   {
     intent: 'Safe / status / ban risk',
-    primaryPath: '/blog/are-rob-run-cheats-safe/',
-    primaryLabel: 'Are ROB RUN cheats safe?',
+    primaryPath: '/blog/are-overwatch-2-cheats-safe/',
+    primaryLabel: 'Are Overwatch 2 cheats safe?',
     secondary: [
       { path: '/status/', label: 'Live status' },
       { path: '/blog/patch-day/', label: 'Patch day' },
     ],
-    rule: 'Undetected/anti-cheat support posts are noindex and canonical here.',
+    rule: 'Safety hub is primary; undetected / anti-cheat keyword posts are separate indexable support URLs.',
   },
   {
     intent: 'HWID / hardware ban recovery',
-    primaryPath: '/products/rob-run-cheats/hwid-spoofer/',
+    primaryPath: '/products/overwatch-2-cheats/hwid-spoofer/',
     primaryLabel: 'HWID Spoofer product',
     secondary: [
       { path: '/blog/hwid/', label: 'HWID setup guide' },
-      { path: '/products/rob-run-cheats/utilities/', label: 'Utilities hub' },
+      { path: '/products/overwatch-2-cheats/utilities/', label: 'Utilities hub' },
     ],
     rule: 'Commercial HWID queries → product; how-to → blog.',
   },
   {
     intent: 'Account / UGC recovery',
-    primaryPath: '/products/rob-run-cheats/ugc/',
+    primaryPath: '/products/overwatch-2-cheats/ugc/',
     primaryLabel: 'UGC product',
-    secondary: [{ path: '/products/rob-run-cheats/utilities/', label: 'Utilities hub' }],
+    secondary: [{ path: '/products/overwatch-2-cheats/utilities/', label: 'Utilities hub' }],
     rule: 'UGC buy intent stays on UGC.',
   },
   {
@@ -57,9 +57,9 @@ export const SEO_INTENT_MAP: SeoIntentRow[] = [
     secondary: [
       { path: '/blog/bones/', label: 'Bone priority' },
       { path: '/blog/fov/', label: 'FOV tuning' },
-      { path: '/products/rob-run-cheats/pro/', label: 'Pro tier' },
+      { path: '/products/overwatch-2-cheats/pro/', label: 'Pro tier' },
     ],
-    rule: 'Silent/magic bullet post is noindex support only.',
+    rule: 'Silent/magic bullet post is indexable for myth queries; deep tuning stays on /blog/aimbot/.',
   },
   {
     intent: 'ESP / wallhack how-to',
@@ -68,16 +68,16 @@ export const SEO_INTENT_MAP: SeoIntentRow[] = [
     secondary: [
       { path: '/blog/loot/', label: 'Loot ESP' },
       { path: '/blog/map-overlay/', label: 'Map overlay' },
-      { path: '/products/rob-run-cheats/lite/', label: 'Lite tier' },
+      { path: '/products/overwatch-2-cheats/lite/', label: 'Lite tier' },
     ],
-    rule: 'Wallhack keyword post is noindex support; deep setup stays on /blog/esp/.',
+    rule: 'Wallhack / ranked ESP post is indexable; setup depth stays on /blog/esp/.',
   },
   {
     intent: 'Tier comparison / what to buy',
     primaryPath: '/blog/lite-vs-pro/',
     primaryLabel: 'Lite vs Pro',
     secondary: [
-      { path: '/products/rob-run-cheats/', label: 'Products hub' },
+      { path: '/products/overwatch-2-cheats/', label: 'Products hub' },
       { path: '/blog/buy-guide/', label: 'Checkout walkthrough' },
     ],
     rule: 'Legacy /elite/ URL redirects or noindexes here.',
@@ -87,7 +87,7 @@ export const SEO_INTENT_MAP: SeoIntentRow[] = [
     primaryPath: '/status/',
     primaryLabel: 'Live status',
     secondary: [{ path: '/blog/patch-day/', label: 'Patch-day checklist' }],
-    rule: 'Status is the single source of truth after EAC updates.',
+    rule: 'Status is the single source of truth after anti-cheat updates.',
   },
   {
     intent: 'Map overlay / minimap hack',
@@ -100,21 +100,21 @@ export const SEO_INTENT_MAP: SeoIntentRow[] = [
     rule: 'Map overlay intent stays on map-overlay guide.',
   },
   {
-    intent: 'Money glitch / infinite cash',
-    primaryPath: '/blog/money/',
-    primaryLabel: 'Money glitch truth',
+    intent: 'Buy aimbot / Ranked cheats',
+    primaryPath: '/blog/buy-overwatch-2-aimbot-ranked/',
+    primaryLabel: 'Buy Ranked aimbot',
     secondary: [
-      { path: '/blog/dupe/', label: 'Dupe myths' },
-      { path: '/blog/loot/', label: 'Loot ESP' },
+      { path: '/blog/overwatch-2-aimbot-esp-explained/', label: 'Hitscan & projectile tuning' },
+      { path: '/blog/loot/', label: 'Product guide' },
     ],
-    rule: 'Economy myths → education; loot ESP is the legit alternative.',
+    rule: 'High-intent buyers → Ranked checkout guide; tune on aimbot article.',
   },
   {
     intent: 'Free cheats / downloads',
     primaryPath: '/blog/free/',
     primaryLabel: 'Free cheats risks',
     secondary: [
-      { path: '/blog/are-rob-run-cheats-safe/', label: 'Safety guide' },
+      { path: '/blog/are-overwatch-2-cheats-safe/', label: 'Safety guide' },
       { path: '/blog/buy-guide/', label: 'Official checkout' },
     ],
     rule: 'Free-download intent → risk education, then safe checkout path.',

@@ -17,6 +17,9 @@ pnpm-debug.log*
 .env
 .env.production
 
+# local design scratch (not shipped)
+/assets/
+
 # macOS-specific files
 .DS_Store
 

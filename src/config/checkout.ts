@@ -7,7 +7,7 @@ export type CheckoutProduct = keyof typeof CHECKOUT;
 
 /** URL slug for /go/[slug]/ checkout redirect pages. */
 export const CHECKOUT_SLUGS: Record<CheckoutProduct, string> = {
-  robRun: 'rob-run',
+  overwatch2: 'overwatch-2',
   cloudDma: 'cloud-dma',
   skinChanger: 'skin-changer',
   hwidSpoofer: 'hwid-spoofer',
@@ -19,28 +19,28 @@ export const CHECKOUT_SLUG_TO_PRODUCT = Object.fromEntries(
 ) as Record<string, CheckoutProduct>;
 
 /** On-site /go/* path for visible “Get access” / buy CTAs (302 to affiliate via middleware). */
-export function checkoutPath(product: CheckoutProduct | string = 'robRun'): string {
+export function checkoutPath(product: CheckoutProduct | string = 'overwatch2'): string {
   const slug =
     product in CHECKOUT_SLUGS
       ? CHECKOUT_SLUGS[product as CheckoutProduct]
       : Object.prototype.hasOwnProperty.call(CHECKOUT_SLUG_TO_PRODUCT, product)
         ? product
-        : CHECKOUT_SLUGS.robRun;
+        : CHECKOUT_SLUGS.overwatch2;
   return `/go/${slug}/`;
 }
 
 /** Alias — same as checkoutPath (kept for call sites that want the redirect name). */
-export function checkoutRedirectPath(product: CheckoutProduct = 'robRun'): string {
+export function checkoutRedirectPath(product: CheckoutProduct = 'overwatch2'): string {
   return checkoutPath(product);
 }
 
 /** External affiliate URL (302 target for /go/*). */
-export function checkoutExternalUrl(product: CheckoutProduct = 'robRun'): string {
+export function checkoutExternalUrl(product: CheckoutProduct = 'overwatch2'): string {
   return CHECKOUT[product];
 }
 
-/** Default product checkout hop (on-site /go/rob-run/). */
-export const PRIMARY_CHECKOUT_PATH = checkoutPath('robRun');
+/** Default product checkout hop (on-site /go/overwatch-2/). */
+export const PRIMARY_CHECKOUT_PATH = checkoutPath('overwatch2');
 
 /** Map internal product slugs to on-site checkout hops. */
 export function checkoutForSlug(slug: string): string {
@@ -56,7 +56,7 @@ export function checkoutForSlug(slug: string): string {
     case 'pro':
     case 'elite':
     default:
-      return checkoutPath('robRun');
+      return checkoutPath('overwatch2');
   }
 }
 
@@ -68,7 +68,7 @@ export function resolveCheckoutHref(href: string): string {
     const slug = goMatch[1];
     const product = CHECKOUT_SLUG_TO_PRODUCT[slug];
     if (product) return checkoutPath(product);
-    if (slug === 'rob-run') return checkoutPath('robRun');
+    if (slug === 'overwatch-2') return checkoutPath('overwatch2');
   }
 
   if (!href.startsWith('http')) {
@@ -94,12 +94,12 @@ export function resolveCheckoutHref(href: string): string {
     return checkoutPath('cloudDma');
   }
   if (
-    href.includes('rob-run-cheats') ||
-    href.includes('%2Fproducts%2Frobrun') ||
-    href.includes('/products/robrun') ||
-    href.includes('%2Fproducts%2Frob-run')
+    href.includes('overwatch-2-cheats') ||
+    href.includes('%2Fproducts%2Foverwatch2') ||
+    href.includes('/products/overwatch2') ||
+    href.includes('%2Fproducts%2Foverwatch-2')
   ) {
-    return checkoutPath('robRun');
+    return checkoutPath('overwatch2');
   }
 
   return href;

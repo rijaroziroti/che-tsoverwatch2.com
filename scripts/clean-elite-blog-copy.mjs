@@ -46,7 +46,7 @@ const rules = [
   [/headers: \["Module", "Lite", "Pro", "Elite"\]/g, 'headers: ["Module", "Lite", "Pro"]'],
   [/headers: \["Tier", "Lite", "Pro", "Elite"\]/g, 'headers: ["Tier", "Lite", "Pro"]'],
   [/headers: \["Feature", "Lite", "Pro", "Elite"\]/g, 'headers: ["Feature", "Lite", "Pro"]'],
-  [/\[Elite\]\(\/products\/rob-run-cheats\/pro\/\)/g, '[Pro](/products/rob-run-cheats/pro/)'],
+  [/\[Elite\]\(\/products\/overwatch-2-cheats\/pro\/\)/g, '[Pro](/products/overwatch-2-cheats/pro/)'],
   [/Pro and Elite/gi, 'Pro'],
   [/with Pro or Elite/gi, 'with Pro'],
   [/if you bought Pro or Elite/gi, 'if you bought Pro'],

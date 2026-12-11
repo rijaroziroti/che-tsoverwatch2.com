@@ -1,4 +1,4 @@
-# Content style (getrobruncheats.net)
+# Content style (cheatsoverwatch2.com)
 
 Write like a knowledgeable player explaining the product, not like SEO filler.
 
@@ -10,14 +10,14 @@ Write like a knowledgeable player explaining the product, not like SEO filler.
 
 ## Game accuracy (RDR / PC)
 
-- Modes: Story, online heists (RDO), free roam, PvP shootouts. Do not use other games’ mode names.
-- Anti-cheat: refer to Kefir’s PC protections; do not claim “unbannable” or invent detection stats.
+- Modes: Story, Competitive (Ranked), free roam, PvP shootouts. Do not use other games’ mode names.
+- Anti-cheat: refer to Blizzard’s PC protections; do not claim “unbannable” or invent detection stats.
 - Weapons: revolvers, repeaters, rifles, shotguns, bows. Do not use hero-shooter terms (ult, lane, rotate, SMG unless referring to a real in-game weapon).
 - Cheats here = ESP, soft aim, loot/animal markers, stream-proof overlay, loader/portal. Do not invent modules we do not ship.
 
 ## Product honesty
 
-- Match copy to tier lists on `/products/rob-run-cheats/` and to mod menu screenshots.
+- Match copy to tier lists on `/products/overwatch-2-cheats/` and to mod menu screenshots.
 - “Online” on the status banner means a maintained build for the current patch, not zero ban risk.
 - HWID spoofer and UGC are recovery utilities, not combat cheats.
 

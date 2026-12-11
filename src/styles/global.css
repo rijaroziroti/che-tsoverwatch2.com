@@ -257,7 +257,7 @@ html.dark #why-us .why-compare-other-card :hover .icon-app {
   top: 1rem;
 }
 
-/* Navbar brand: icon → expands to “ROB RUN Cheats” on hover */
+/* Navbar brand: icon → expands to “Overwatch 2 Cheats” on hover */
 .nav-brand {
   display: inline-flex;
   min-width: 0;
@@ -284,8 +284,8 @@ html.dark #why-us .why-compare-other-card :hover .icon-app {
 
 .nav-brand__icon {
   display: inline-flex;
-  width: 4.75rem;
-  height: 2.85rem;
+  width: 2.75rem;
+  height: 2.75rem;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
@@ -301,31 +301,21 @@ html.dark #why-us .why-compare-other-card :hover .icon-app {
 }
 
 .nav-brand__mark {
-  width: 4.4rem;
-  height: 2.2rem;
+  width: 2.5rem;
+  height: 2.5rem;
   object-fit: contain;
   object-position: center;
   display: block;
   border-radius: 0;
   background: transparent;
-  filter:
-    drop-shadow(0 1px 0 color-mix(in oklch, var(--foreground) 18%, transparent))
-    drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45))
-    drop-shadow(0 0 12px color-mix(in oklch, var(--primary) 28%, transparent));
-  transform: rotateX(12deg) rotateY(-18deg) rotateZ(-2deg);
-  transform-style: preserve-3d;
-  transition:
-    transform 0.35s ease,
-    filter 0.35s ease;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+  transition: transform 0.35s ease, filter 0.35s ease;
 }
 
 .nav-brand:hover .nav-brand__mark,
 .nav-brand:focus-visible .nav-brand__mark {
-  transform: rotateX(8deg) rotateY(-10deg) rotateZ(0deg) scale(1.06);
-  filter:
-    drop-shadow(0 1px 0 color-mix(in oklab, white 22%, transparent))
-    drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55))
-    drop-shadow(0 0 16px color-mix(in oklch, var(--primary) 42%, transparent));
+  transform: scale(1.06);
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45));
 }
 
 .nav-brand__text {
@@ -991,4 +981,86 @@ html:not(.dark) .deployment-cta-secondary:hover {
   -webkit-user-drag: none;
   touch-action: none;
   pointer-events: none;
+}
+
+/* Homepage hero — prev/next fade in when pointer is over the carousel */
+[data-hero-embla-wrap] {
+  --hero-nav-size: 2.5rem;
+}
+
+[data-hero-embla-wrap] .hero-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 20;
+  display: inline-flex;
+  width: var(--hero-nav-size);
+  height: var(--hero-nav-size);
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in oklch, var(--border) 70%, white);
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--card) 88%, transparent);
+  color: var(--foreground);
+  box-shadow: 0 4px 18px color-mix(in oklch, black 35%, transparent);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) scale(0.88);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.2s ease,
+    border-color 0.2s ease;
+  backdrop-filter: blur(8px);
+}
+
+[data-hero-embla-wrap] .hero-carousel-arrow--prev {
+  left: 0.65rem;
+}
+
+[data-hero-embla-wrap] .hero-carousel-arrow--next {
+  right: 0.65rem;
+}
+
+[data-hero-embla-wrap]:hover .hero-carousel-arrow,
+[data-hero-embla-wrap]:focus-within .hero-carousel-arrow,
+[data-hero-embla-wrap].is-carousel-hover .hero-carousel-arrow {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) scale(1);
+}
+
+[data-hero-embla-wrap] .hero-carousel-arrow:hover {
+  border-color: color-mix(in oklch, var(--primary) 55%, var(--border));
+  background: color-mix(in oklch, var(--card) 95%, var(--primary) 8%);
+}
+
+[data-hero-embla-wrap] .hero-carousel-arrow:focus-visible {
+  outline: 2px solid color-mix(in oklch, var(--primary) 70%, transparent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+  [data-hero-embla-wrap] {
+    --hero-nav-size: 2.25rem;
+  }
+
+  [data-hero-embla-wrap] .hero-carousel-arrow--prev {
+    left: 0.35rem;
+  }
+
+  [data-hero-embla-wrap] .hero-carousel-arrow--next {
+    right: 0.35rem;
+  }
+}
+
+/* Inner pages — centered H1 + intro copy (homepage hero stays left-aligned) */
+.page-intro {
+  margin-inline: auto;
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.page-intro .section-header__subtitle {
+  margin-inline: auto;
 }

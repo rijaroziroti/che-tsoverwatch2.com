@@ -1,5 +1,6 @@
 import type { SitemapItem } from '@astrojs/sitemap';
 import { blogPosts, getEffectivePublishDate } from '../data/blog';
+import { forumPosts, isThinForumMirror } from '../data/forum';
 import { CATALOG_SLUGS } from '../data/products';
 import { PRODUCT_BASE } from './site';
 import { parseBlogDate } from '../utils/schema';
@@ -56,17 +57,21 @@ export function sitemapSerialize(item: SitemapItem): SitemapItem | undefined {
   }
 
   if (path.startsWith('/forum/')) {
-    if (path !== '/forum/') return undefined;
+    if (path !== '/forum/') {
+      const slug = path.replace(/^\/forum\//, '').replace(/\/$/, '');
+      const thread = forumPosts.find((p) => p.slug === slug);
+      if (thread && isThinForumMirror(thread)) return undefined;
+      item.priority = 0.5;
+      item.changefreq = 'monthly';
+      return item;
+    }
     item.priority = 0.55;
     item.changefreq = 'weekly';
     return item;
   }
 
   if (path.startsWith('/blog/')) {
-    // Secondary intent posts canonicalize to a primary URL — omit from sitemap.
-    const post = blogPosts.find((p) => `/blog/${p.slug}/` === path);
-    if (post?.supportOf) return undefined;
-
+    if (path === '/blog/elite/') return undefined;
     item.priority = 0.7;
     item.changefreq = 'monthly';
     const lastmod = blogLastmod.get(path);

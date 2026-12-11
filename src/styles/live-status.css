@@ -174,3 +174,35 @@ a.live-status-row:hover {
   align-items: center;
   gap: 0.5rem;
 }
+
+.hero-cta-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+
+.hero-cta-links__compare {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.hero-cta-links__compare:hover {
+  color: color-mix(in oklch, var(--primary) 85%, white);
+}
+
+.hero-cta-links__guide {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  text-decoration: none;
+}
+
+.hero-cta-links__guide:hover {
+  color: var(--foreground);
+}

@@ -62,33 +62,33 @@ if (!fs.existsSync(robotsPath)) {
 } else {
   const robots = read(robotsPath);
   if (!/sitemap:/i.test(robots)) fail('sitemap.xml and robots.txt', 'robots.txt has no Sitemap: line');
-  else if (!/Sitemap:\s*https:\/\/getrobruncheats\.net\/sitemap-index\.xml/i.test(robots)) {
-    fail('sitemap.xml and robots.txt', 'robots Sitemap must point to https://getrobruncheats.net/sitemap-index.xml');
-  } else ok('robots.txt live with Sitemap pointing at getrobruncheats.net');
+  else if (!/Sitemap:\s*https:\/\/cheatsoverwatch2\.com\/sitemap-index\.xml/i.test(robots)) {
+    fail('sitemap.xml and robots.txt', 'robots Sitemap must point to https://cheatsoverwatch2.com/sitemap-index.xml');
+  } else ok('robots.txt live with Sitemap pointing at cheatsoverwatch2.com');
 }
 const sitemapIndexPath = path.join(dist, 'sitemap-index.xml');
 const sitemapPagesPath = path.join(dist, 'sitemap-pages.xml');
 const sitemapBlogPath = path.join(dist, 'sitemap-blog.xml');
 const sitemap0Path = path.join(dist, 'sitemap-0.xml');
 const requiredSitemapUrls = [
-  'https://getrobruncheats.net/',
-  'https://getrobruncheats.net/products/rob-run-cheats/',
-  'https://getrobruncheats.net/products/rob-run-cheats/lite/',
-  'https://getrobruncheats.net/products/rob-run-cheats/pro/',
-  'https://getrobruncheats.net/blog/',
-  'https://getrobruncheats.net/status/',
-  'https://getrobruncheats.net/faq/',
-  'https://getrobruncheats.net/support/',
-  'https://getrobruncheats.net/reviews/',
+  'https://cheatsoverwatch2.com/',
+  'https://cheatsoverwatch2.com/products/overwatch-2-cheats/',
+  'https://cheatsoverwatch2.com/products/overwatch-2-cheats/lite/',
+  'https://cheatsoverwatch2.com/products/overwatch-2-cheats/pro/',
+  'https://cheatsoverwatch2.com/blog/',
+  'https://cheatsoverwatch2.com/status/',
+  'https://cheatsoverwatch2.com/faq/',
+  'https://cheatsoverwatch2.com/support/',
+  'https://cheatsoverwatch2.com/reviews/',
 ];
 if (!fs.existsSync(sitemapIndexPath)) {
   fail('sitemap.xml and robots.txt', 'sitemap-index.xml missing in dist');
 } else {
   const indexSm = read(sitemapIndexPath);
   const missingChildren = [];
-  if (!indexSm.includes('https://getrobruncheats.net/sitemap-pages.xml')) missingChildren.push('sitemap-pages.xml loc');
-  if (!indexSm.includes('https://getrobruncheats.net/sitemap-blog.xml')) missingChildren.push('sitemap-blog.xml loc');
-  if (!indexSm.includes('https://getrobruncheats.net/sitemap-forum.xml')) missingChildren.push('sitemap-forum.xml loc');
+  if (!indexSm.includes('https://cheatsoverwatch2.com/sitemap-pages.xml')) missingChildren.push('sitemap-pages.xml loc');
+  if (!indexSm.includes('https://cheatsoverwatch2.com/sitemap-blog.xml')) missingChildren.push('sitemap-blog.xml loc');
+  if (!indexSm.includes('https://cheatsoverwatch2.com/sitemap-forum.xml')) missingChildren.push('sitemap-forum.xml loc');
   if (!fs.existsSync(sitemapPagesPath)) missingChildren.push('sitemap-pages.xml file');
   if (!fs.existsSync(sitemapBlogPath)) missingChildren.push('sitemap-blog.xml file');
   if (!fs.existsSync(path.join(dist, 'sitemap-forum.xml'))) missingChildren.push('sitemap-forum.xml file');
@@ -99,7 +99,7 @@ if (!fs.existsSync(sitemapIndexPath)) {
     const urlSource = fs.existsSync(sitemap0Path) ? read(sitemap0Path) : `${read(sitemapPagesPath)}\n${read(sitemapBlogPath)}`;
     const miss = requiredSitemapUrls.filter((u) => !urlSource.includes(u));
     const hasForum = /\/forum\//.test(urlSource);
-    const hasEliteProduct = /\/products\/rob-run-cheats\/elite\//.test(urlSource);
+    const hasEliteProduct = /\/products\/overwatch-2-cheats\/elite\//.test(urlSource);
     if (miss.length) fail('sitemap.xml and robots.txt', `sitemap missing: ${miss.join(', ')}`);
     else if (!hasForum) fail('sitemap.xml and robots.txt', 'sitemap missing /forum/ URLs');
     else if (hasEliteProduct) fail('sitemap.xml and robots.txt', 'sitemap lists removed Elite product URL');
@@ -110,14 +110,14 @@ if (!fs.existsSync(sitemapIndexPath)) {
 // 3) Affiliate / store links
 const checkoutFile = path.join(src, 'config/checkout-redirects.mjs');
 const redirectsFile = path.join(root, 'public/_redirects');
-const expectedCheats = 'https://zadeyo.com/go/UROOJ?to=%2Fproducts%2Frobrun&sf=zadeyo';
-const expectedHwid = 'https://zadeyo.com/go/UROOJ?to=%2Fproducts%2Fhwid-spoofer&sf=zadeyo';
+const expectedCheats = 'https://zadeyo.com/go/RIJA?to=%2Fproducts%2Foverwatch-2&sf=zadeyo';
+const expectedHwid = 'https://zadeyo.com/go/RIJA?to=%2Fproducts%2Fhwid-spoofer&sf=zadeyo';
 if (fs.existsSync(checkoutFile)) {
   const c = read(checkoutFile);
-  if (!c.includes(expectedCheats)) fail('Store/affiliate links', 'rob-run checkout URL wrong');
+  if (!c.includes(expectedCheats)) fail('Store/affiliate links', 'overwatch-2 checkout URL wrong');
   else if (!c.includes(expectedHwid)) fail('Store/affiliate links', 'hwid checkout URL wrong');
-  else if (!c.includes("'/go/rob-run'")) fail('Store/affiliate links', 'missing /go/rob-run checkout');
-  else ok('Checkout redirect config targets rob-run + hwid-spoofer');
+  else if (!c.includes("'/go/overwatch-2'")) fail('Store/affiliate links', 'missing /go/overwatch-2 checkout');
+  else ok('Checkout redirect config targets overwatch-2 + hwid-spoofer');
 } else {
   fail('Store/affiliate links', 'checkout-redirects.mjs missing');
 }
@@ -128,21 +128,25 @@ if (fs.existsSync(redirectsFile)) {
     fail('Store/affiliate links', '_redirects must not use absolute source URLs (CF Workers)');
   } else if (ruleLines.length > 100) {
     fail('Store/affiliate links', `_redirects has ${ruleLines.length} rules (CF max 100)`);
-  } else if (!r.includes('%2Fproducts%2Frobrun')) fail('Store/affiliate links', '_redirects missing robrun product');
+  } else if (!r.includes('%2Fproducts%2Foverwatch-2')) fail('Store/affiliate links', '_redirects missing overwatch-2 product');
   else if (!r.includes('%2Fproducts%2Fhwid-spoofer')) fail('Store/affiliate links', '_redirects missing hwid');
-  else if (!r.includes('/cheats/lite/ /products/rob-run-cheats/lite/ 301')) {
+  else if (!r.includes('/cheats/lite/ /products/overwatch-2-cheats/lite/ 301')) {
     fail('Store/affiliate links', '_redirects lite must 301 to Lite product page');
-  } else if (!r.includes('/cheats/pro/ /products/rob-run-cheats/pro/ 301')) {
+  } else if (!r.includes('/cheats/pro/ /products/overwatch-2-cheats/pro/ 301')) {
     fail('Store/affiliate links', '_redirects pro must 301 to Pro product page');
-  } else if (!r.includes('/go/rob-run/ ') || !r.includes(' 302')) {
+  } else if (!r.includes('/go/overwatch-2/ ') || !r.includes(' 302')) {
     fail('Store/affiliate links', '_redirects /go/ must be 302-only (no HTML bridge)');
   } else ok(`public/_redirects OK (${ruleLines.length} rules, relative sources)`);
 }
 const goBridge = path.join(dist, 'go');
-if (fs.existsSync(goBridge)) {
-  fail('Store/affiliate links', 'dist/go HTML bridge present — /go must be 302-only');
+if (!fs.existsSync(goBridge)) {
+  fail('Store/affiliate links', 'dist/go redirect stubs missing — Get access 404s in astro preview');
 } else {
-  ok('/go has no HTML bridge in dist (302-only)');
+  const stub = path.join(goBridge, 'overwatch-2', 'index.html');
+  const html = fs.existsSync(stub) ? read(stub) : '';
+  if (!html.includes('zadeyo.com/go/RIJA') || !html.includes('%2Fproducts%2Foverwatch-2')) {
+    fail('Store/affiliate links', 'dist/go/overwatch-2 must be a redirect stub to RIJA overwatch-2');
+  } else ok('/go redirect stubs present (preview + Worker/_redirects 302)');
 }
 
 // 4) Original copy / no leftover games in user-facing src
@@ -198,7 +202,7 @@ else ok('No placeholder / wrong-game leftovers in user-facing src');
 // 5) Desktop/mobile structural sanity — key pages exist
 const mustExist = [
   'index.html',
-  path.join('products', 'rob-run-cheats', 'index.html'),
+  path.join('products', 'overwatch-2-cheats', 'index.html'),
   path.join('blog', 'index.html'),
   path.join('faq', 'index.html'),
   path.join('support', 'index.html'),
@@ -266,7 +270,7 @@ const primary = htmlFiles.filter((f) => {
     rel === 'support/index.html' ||
     rel === 'reviews/index.html' ||
     rel === 'blog/index.html' ||
-    rel === 'products/rob-run-cheats/index.html' ||
+    rel === 'products/overwatch-2-cheats/index.html' ||
     rel === 'about/index.html' ||
     rel === 'privacy/index.html' ||
     rel === 'terms/index.html'
@@ -306,26 +310,26 @@ for (const file of astroFiles) {
 if (emptyAlt) fail('Images compressed + alt', `${emptyAlt} ResponsiveImage empty alt(s)`);
 else ok('No empty ResponsiveImage alt attributes detected');
 
-// 8) Critical ROB RUN cheats SEO guards
+// 8) Critical Overwatch 2 cheats SEO guards
 const homeHtml = path.join(dist, 'index.html');
 if (fs.existsSync(homeHtml)) {
   const home = read(homeHtml);
   const title = (home.match(/<title[^>]*>([^<]*)<\/title>/i) || [, ''])[1];
   const h1 = (home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [, ''])[1].replace(/<[^>]+>/g, '').trim();
-  const hasBrand = (s) => /ROB RUN Cheats|ROB RUN/i.test(s);
-  if (!hasBrand(title)) fail('Head query SEO', `homepage title missing ROB RUN Cheats brand: ${title}`);
-  else if (!hasBrand(h1)) fail('Head query SEO', `homepage H1 missing ROB RUN Cheats brand: ${h1}`);
-  else ok('Homepage title + H1 contain ROB RUN Cheats');
+  const hasBrand = (s) => /Overwatch 2 Cheats|Overwatch 2/i.test(s);
+  if (!hasBrand(title)) fail('Head query SEO', `homepage title missing Overwatch 2 Cheats brand: ${title}`);
+  else if (!hasBrand(h1)) fail('Head query SEO', `homepage H1 missing Overwatch 2 Cheats brand: ${h1}`);
+  else ok('Homepage title + H1 contain Overwatch 2 Cheats');
 }
-const hubHtml = path.join(dist, 'products', 'rob-run-cheats', 'index.html');
+const hubHtml = path.join(dist, 'products', 'overwatch-2-cheats', 'index.html');
 if (fs.existsSync(hubHtml)) {
   const hub = read(hubHtml);
   const title = (hub.match(/<title[^>]*>([^<]*)<\/title>/i) || [, ''])[1];
   const h1 = (hub.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [, ''])[1].replace(/<[^>]+>/g, '').trim();
-  const hasBrand = (s) => /ROB RUN Cheats|ROB RUN/i.test(s);
-  if (!hasBrand(title)) fail('Head query SEO', `products hub title missing ROB RUN Cheats brand: ${title}`);
-  else if (!hasBrand(h1)) fail('Head query SEO', `products hub H1 missing ROB RUN Cheats brand: ${h1}`);
-  else ok('Products hub title + H1 contain ROB RUN Cheats');
+  const hasBrand = (s) => /Overwatch 2 Cheats|Overwatch 2/i.test(s);
+  if (!hasBrand(title)) fail('Head query SEO', `products hub title missing Overwatch 2 Cheats brand: ${title}`);
+  else if (!hasBrand(h1)) fail('Head query SEO', `products hub H1 missing Overwatch 2 Cheats brand: ${h1}`);
+  else ok('Products hub title + H1 contain Overwatch 2 Cheats');
 }
 const sitemap0 = path.join(dist, 'sitemap-0.xml');
 if (fs.existsSync(sitemap0)) {
@@ -364,6 +368,81 @@ if (fs.existsSync(path.join(dist, 'blog', 'patch-day', 'index.html')) &&
   ok('patch-day and eac-error blog pages built');
 } else {
   fail('Slug rename', 'patch-day / eac-error pages missing from dist');
+}
+
+// 8a) No legacy Rob Run / rebrand gameplay filenames in HTML
+const allowedLegacyBlogImg = /^\/images\/blog\/overwatch-2-/i;
+let legacyImgHit = false;
+for (const file of walk(dist, ['.html'])) {
+  const html = read(file);
+  const matches = html.match(/\/images\/blog\/[a-z0-9-]+\.webp/gi) ?? [];
+  for (const src of matches) {
+    if (!allowedLegacyBlogImg.test(src)) {
+      fail('On-domain media', `Legacy rebrand image ${src} in ${path.relative(dist, file)} — npm run build`);
+      legacyImgHit = true;
+      break;
+    }
+  }
+  if (legacyImgHit) break;
+}
+if (!legacyImgHit) ok('Blog/hero images use approved Overwatch 2 assets only');
+
+// 8b) No third-party Supabase hosts in public HTML (OG/LCP should be on-domain)
+const pagesToScanForCdn = [
+  path.join(dist, 'index.html'),
+  path.join(dist, 'blog', 'buy-guide', 'index.html'),
+  path.join(dist, 'forum', 'index.html'),
+];
+for (const pagePath of pagesToScanForCdn) {
+  if (!fs.existsSync(pagePath)) continue;
+  if (/supabase\.co/i.test(read(pagePath))) {
+    fail('On-domain media', `Supabase URL in ${path.relative(dist, pagePath)} — run localize covers`);
+  }
+}
+if (pagesToScanForCdn.some((p) => fs.existsSync(p))) {
+  ok('Key pages serve OG/hero images from this domain');
+}
+
+// 9) Internal links resolve to built HTML (no broken same-origin paths)
+const distHtmlSet = new Set(
+  walk(dist, ['.html']).map((f) => {
+    const rel = path.relative(dist, f).replace(/\\/g, '/');
+    if (rel === 'index.html') return '/';
+    return `/${rel.replace(/index\.html$/, '')}`;
+  }),
+);
+const isNavHtmlPath = (href) => {
+  if (!href.startsWith('/')) return false;
+  if (href.startsWith('/go/')) return false;
+  if (href.startsWith('/_astro/')) return false;
+  if (/\.(xml|rss|ico|png|svg|webp|css|js|webmanifest|txt)$/i.test(href)) return false;
+  return true;
+};
+const hrefRe = /href=["'](\/[^"'#?]*\/?)["']/gi;
+const broken = new Map();
+for (const file of htmlFiles) {
+  const html = read(file);
+  let match;
+  while ((match = hrefRe.exec(html)) !== null) {
+    const raw = match[1];
+    if (!isNavHtmlPath(raw)) continue;
+    const href = raw.endsWith('/') ? raw : `${raw}/`;
+    if (!distHtmlSet.has(href)) {
+      const from = path.relative(dist, file);
+      const list = broken.get(href) ?? [];
+      list.push(from);
+      broken.set(href, list);
+    }
+  }
+}
+if (broken.size) {
+  const sample = [...broken.entries()].slice(0, 12);
+  fail(
+    'Internal links',
+    sample.map(([href, from]) => `${href} from ${from.slice(0, 3).join(', ')}`).join('; '),
+  );
+} else {
+  ok(`Internal href targets OK (${htmlFiles.length} pages scanned)`);
 }
 
 // Summary

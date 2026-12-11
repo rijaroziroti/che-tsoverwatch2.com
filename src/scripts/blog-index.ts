@@ -14,21 +14,10 @@ export function initBlogIndexFilters(emptyMessage: string) {
       'data-blog-filter',
     ) ?? 'all';
 
-  const getSortSelectRoot = () => sortRoot?.querySelector<HTMLElement>('[data-sw-select]');
+  const getSortInput = () =>
+    sortRoot?.querySelector<HTMLInputElement>('[data-sw-select-input]') ?? null;
 
-  const getSort = () => {
-    const root = getSortSelectRoot();
-    const fromAttr = root?.getAttribute('data-value');
-    if (fromAttr) return fromAttr;
-    const input = sortRoot?.querySelector<HTMLInputElement>('[data-sw-select-input]');
-    return input?.value || 'newest';
-  };
-
-  const isBlogSortEvent = (event: Event) => {
-    const root = getSortSelectRoot();
-    if (!root || !sortRoot) return false;
-    return event.target === root || root.contains(event.target as Node);
-  };
+  const getSort = () => getSortInput()?.value?.trim() || 'newest';
 
   const compareCards = (a: HTMLElement, b: HTMLElement, sort: string) => {
     const tsA = Number(a.getAttribute('data-ts') ?? 0);
@@ -70,14 +59,33 @@ export function initBlogIndexFilters(emptyMessage: string) {
     });
   });
 
-  const onSortChange = (event: Event) => {
-    if (!isBlogSortEvent(event)) return;
-    apply();
+  const bindSortListeners = () => {
+    const input = getSortInput();
+    if (!input || input.dataset.blogSortBound === 'true') return;
+    input.dataset.blogSortBound = 'true';
+    input.addEventListener('change', apply);
   };
 
-  document.addEventListener('starwind:value-change', onSortChange);
+  sortRoot?.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (target.closest('[data-value]')) {
+      window.requestAnimationFrame(() => {
+        bindSortListeners();
+        apply();
+      });
+    }
+  });
 
-  // Starwind select hydrates after first paint — re-apply once ready.
+  document.addEventListener('starwind:init', () => {
+    bindSortListeners();
+    apply();
+  });
+
+  bindSortListeners();
   requestAnimationFrame(apply);
-  window.setTimeout(apply, 0);
+  window.setTimeout(() => {
+    bindSortListeners();
+    apply();
+  }, 120);
 }

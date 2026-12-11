@@ -6,16 +6,22 @@ Zip **source only**—do not include:
 - `dist/` (rebuild with `npm run build`)
 - `.astro/`
 
-Typical source tree is under **15 MB**. No single project file exceeds 100 MB.
+Verify before upload:
 
 ```powershell
-cd "c:\Users\DELL 7280\Downloads\getrobruncheats2che-ts.net-main"
-npm install
-npm run build
-npm run dev   # local preview at http://localhost:4321/
+cd "c:\Users\Admin\Downloads\che-tsoverwatch2.com-main"
+npm run submission:check
 ```
 
-Default affiliate checkout (Elite / Lite / Pro / general “Get access”):  
-`https://zadeyo.com/products/rob-run-cheats?aff=UROOJ`
+Typical source tree is under **20 MB**. No single project file exceeds 100 MB.
 
-HWID Spoofer, UGC, Cloud DMA, and Skin Changer keep separate Zadeyo product URLs in `src/config/checkout-redirects.mjs`.
+```powershell
+npm install
+npm run build
+npm run dev   # http://localhost:4321/
+```
+
+Default affiliate checkout (Lite / Pro / general “Get access”):  
+`https://zadeyo.com/go/RIJA?to=%2Fproducts%2Foverwatch-2&sf=zadeyo`
+
+HWID Spoofer, UGC, and Skin Changer use separate Zadeyo URLs in `src/config/checkout-redirects.mjs`.

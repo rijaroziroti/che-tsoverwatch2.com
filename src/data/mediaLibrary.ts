@@ -1,60 +1,63 @@
-/** Approved ROB RUN screenshots — one WebP set under /images/blog/ (no duplicate /images/hero/). */
+/**
+ * Approved Overwatch 2 in-game screenshots only (`overwatch-2-*` from OW2 Supabase library).
+ * Legacy `overwatch2-menu-*` / urban / showcase files are Rob Run rebrand assets — not referenced.
+ */
 export const mediaLibrary = [
   {
-    id: "robrun-cheats-showcase",
+    id: 'overwatch-2-esp-duel',
     hero: true,
-    src: "/images/blog/robrun-cheats-showcase.webp",
-    alt: "Best ROB RUN cheats showcase — ESP and soft aim on Steam PC in 2026",
-    caption: "2026 showcase",
-    captionDesc: "Live ESP, aim assist and loader UI",
+    src: '/images/blog/overwatch-2-esp-duel.webp',
+    alt: 'Overwatch 2 ranked team fight with ESP boxes and hero outlines',
+    caption: 'Ranked clash',
+    captionDesc: 'ESP and hero tags in a live 5v5',
   },
   {
-    id: "robrun-police-garage",
+    id: 'overwatch-2-aim-overlay',
     hero: true,
-    src: "/images/blog/robrun-police-garage.webp",
-    alt: "ROB RUN underground police garage shootout with cheat overlays",
-    caption: "Cop garage fight",
-    captionDesc: "Heist pressure in a tight garage",
+    src: '/images/blog/overwatch-2-aim-overlay.webp',
+    alt: 'Overwatch 2 competitive match with wallhack-style player ESP',
+    caption: 'Competitive ESP',
+    captionDesc: 'Wallhack-style awareness for pushes',
   },
   {
-    id: "robrun-gameplay-hook",
+    id: 'overwatch-2-map-control',
     hero: true,
-    src: "/images/blog/robrun-gameplay-hook.webp",
-    alt: "ROB RUN cheats gameplay clip — ESP and aim assist in action",
-    caption: "Gameplay clip",
-    captionDesc: "ESP and aim in a live match",
+    src: '/images/blog/overwatch-2-map-control.webp',
+    alt: 'Overwatch 2 payload escort with soft aim and ESP overlay',
+    caption: 'Payload escort',
+    captionDesc: 'Soft aim tuned for objective fights',
   },
   {
-    id: "robrun-gameplay-heist",
+    id: 'overwatch-2-street-esp',
     hero: true,
-    src: "/images/blog/robrun-gameplay-heist.webp",
-    alt: "ROB RUN heist gameplay with player ESP and soft aim enabled",
-    caption: "Heist run",
-    captionDesc: "Radar and soft aim during a job",
+    src: '/images/blog/overwatch-2-street-esp.webp',
+    alt: 'Overwatch 2 undetected loader with in-match ESP on Battle.net PC',
+    caption: '2026 showcase',
+    captionDesc: 'Loader UI plus in-match overlays',
   },
   {
-    id: "robrun-gameplay-pvp",
+    id: 'overwatch-2-clutch-fight',
     hero: true,
-    src: "/images/blog/robrun-gameplay-pvp.webp",
-    alt: "ROB RUN PvP firefight with ESP boxes and distance tags",
-    caption: "PvP fight",
-    captionDesc: "Player ESP in a squad clash",
+    src: '/images/blog/overwatch-2-clutch-fight.webp',
+    alt: 'Overwatch 2 aimbot FOV circle and ESP in stone corridor map',
+    caption: 'Aim assist',
+    captionDesc: 'FOV circle and smoothing on target',
   },
   {
-    id: "robrun-gameplay-rob2",
+    id: 'overwatch-2-havana-payload',
     hero: true,
-    src: "/images/blog/robrun-gameplay-rob2.webp",
-    alt: "ROB RUN robber vs cop chase with cheat overlay",
-    caption: "Getaway",
-    captionDesc: "Cops, loot routes and pressure",
+    src: '/images/blog/overwatch-2-havana-payload.webp',
+    alt: 'Overwatch 2 Havana night payload with team ESP and radar',
+    caption: 'Havana payload',
+    captionDesc: 'Night payload with full map awareness',
   },
   {
-    id: "robrun-skin-changer",
+    id: 'overwatch-2-courtyard-esp',
     hero: true,
-    src: "/images/blog/robrun-skin-changer.webp",
-    alt: "ROB RUN skin changer interface — preview cosmetics on Steam PC",
-    caption: "Skin changer",
-    captionDesc: "Preview outfits before you commit",
+    src: '/images/blog/overwatch-2-courtyard-esp.webp',
+    alt: 'Overwatch 2 sci-fi courtyard with gold sight ESP overlay',
+    caption: 'ESP courtyard',
+    captionDesc: 'Enemy markers before you peek',
   },
 ] as const;
 
@@ -68,6 +71,6 @@ export function mediaById(id: string): MediaAsset {
   return hit;
 }
 
-/** Hero carousel — skip marketing showcase still; first gameplay frame leads. */
-export const heroMediaLibrary = mediaLibrary.filter((m) => m.hero).slice(1);
+/** Homepage hero carousel — OW2 library shots only. */
+export const heroMediaLibrary = [...mediaLibrary];
 export const blogMediaLibrary = mediaLibrary;

@@ -3,7 +3,7 @@ import '../../styles/forum.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/icons/Icon.astro';
-import { forumPosts, getForumPost } from '../../data/forum';
+import { forumPosts, getForumPost, isThinForumMirror } from '../../data/forum';
 import { getForumPostMeta } from '../../config/forumPostMeta';
 import { breadcrumbSchema } from '../../utils/schema';
 
@@ -20,19 +20,19 @@ const relatedPosts = [
   ...forumPosts.filter((item) => item.slug !== post.slug && item.category !== post.category),
 ].slice(0, 3);
 
-/** Preview threads mirror blog guides — keep /forum/ indexed, not thin duplicates. */
-const forumDetailNoindex = Boolean(post.sourcePath);
+/** Thin stub threads stay noindex; full discussions are indexable with self-canonical. */
+const thinMirror = isThinForumMirror(post);
 
 const forumMeta = getForumPostMeta(post.slug);
-const metaTitle = forumMeta?.title ?? `Forum: ${post.title} | ROB RUN Cheats`;
+const metaTitle = forumMeta?.title ?? `Forum: ${post.title} | Overwatch 2 Cheats`;
 const metaDescription = forumMeta?.description ?? post.excerpt;
 ---
 
 <BaseLayout
   title={metaTitle}
   description={metaDescription}
-  noindex={forumDetailNoindex}
-  canonicalPath={post.sourcePath ?? path}
+  noindex={thinMirror}
+  canonicalPath={thinMirror && post.sourcePath ? post.sourcePath : undefined}
   jsonLd={[breadcrumbSchema(breadcrumbs)]}
 >
   <section class="forum-page py-8 md:py-12">
@@ -45,7 +45,7 @@ const metaDescription = forumMeta?.description ?? post.excerpt;
               <button class="forum-vote__up" type="button" data-vote-up aria-label="Upvote this discussion"><Icon name="chevronDown" size={17} /></button><strong data-vote-count>{post.upvotes}</strong><button type="button" disabled aria-label="Downvoting is unavailable"><Icon name="chevronDown" size={17} /></button>
             </div>
             <div class="forum-detail-content">
-              <div class="forum-post-meta"><span class={`forum-community-avatar tone-${post.categoryTone}`}><Icon name="users" size={15} /></span><a href="/forum/" class="forum-community-name">d/{post.category.toLowerCase().replaceAll(' ', '')}</a><span>·</span><span><Icon name="userRound" size={13} /> u/getrobruncheats</span><span>{post.age}</span></div>
+              <div class="forum-post-meta"><span class={`forum-community-avatar tone-${post.categoryTone}`}><Icon name="users" size={15} /></span><a href="/forum/" class="forum-community-name">d/{post.category.toLowerCase().replaceAll(' ', '')}</a><span>·</span><span><Icon name="userRound" size={13} /> u/cheatsoverwatch2</span><span>{post.age}</span></div>
               <h1>{post.title}</h1>
               {post.flair && <span class={`forum-flair tone-${post.categoryTone}`}>{post.flair}</span>}
               <div class="forum-detail-copy">{post.body.map((paragraph) => <p>{paragraph}</p>)}</div>
@@ -67,7 +67,7 @@ const metaDescription = forumMeta?.description ?? post.excerpt;
           </article>
         </main>
         <aside class="forum-sidebar">
-          <section class="forum-side-card forum-about"><div class="forum-side-card__banner"></div><div class="forum-about__content"><div class="forum-about__title"><span class={`forum-community-avatar tone-${post.categoryTone}`}>d</span><h2>d/{post.category.toLowerCase().replaceAll(' ', '')}</h2></div><p>Browse answers summarized from ROB RUN Cheats guides.</p><div class="forum-stats"><span><b>{forumPosts.length}</b> guide discussions</span><span><b>{forumPosts.filter((item) => item.category === post.category).length}</b> in this topic</span></div><a class="forum-join" href="/forum/">Browse discussions</a></div></section>
+          <section class="forum-side-card forum-about"><div class="forum-side-card__banner"></div><div class="forum-about__content"><div class="forum-about__title"><span class={`forum-community-avatar tone-${post.categoryTone}`}>d</span><h2>d/{post.category.toLowerCase().replaceAll(' ', '')}</h2></div><p>Browse answers summarized from Overwatch 2 Cheats guides.</p><div class="forum-stats"><span><b>{forumPosts.length}</b> guide discussions</span><span><b>{forumPosts.filter((item) => item.category === post.category).length}</b> in this topic</span></div><a class="forum-join" href="/forum/">Browse discussions</a></div></section>
           <section class="forum-side-card forum-related-card" aria-labelledby="forum-related-title">
             <h2 class="forum-side-heading" id="forum-related-title">More discussions</h2>
             <ul class="forum-related-list">

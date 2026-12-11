@@ -3,11 +3,11 @@ import type { BlogPostFull } from './types';
 const BY_TAG: Record<string, string[]> = {
   Features: [
     'I keep these notes after patch days when sliders stop making sense for ten minutes.',
-    'Wrote this between two heist runs where the radar was lying to me — your mileage may vary.',
+    'Wrote this between two match runs where the radar was lying to me — your mileage may vary.',
     'Nothing here is copy-paste from the menu; it is what support actually tells people in Discord.',
   ],
   Guides: [
-    'Started as a checklist I send friends who panic-buy before checking EAC status.',
+    'Started as a checklist I send friends who panic-buy before checking anti-cheat status.',
     'If one section feels obvious, skip it — I split steps so nervous first-timers do not miss a cold reboot.',
     'Updated whenever a buyer DMs “loader says offline” for the third time that week.',
   ],
@@ -18,7 +18,7 @@ const BY_TAG: Record<string, string[]> = {
   ],
   Updates: [
     'Patch-week scribbles — read the status line before you treat any screenshot as current.',
-    'Kefir moves fast; dates in here track when we last re-tested, not when the meme started.',
+    'Blizzard moves fast; dates in here track when we last re-tested, not when the meme started.',
   ],
 };
 
@@ -28,13 +28,13 @@ const BY_SLUG: Record<string, string> = {
   'lite-vs-pro':
     'I stayed on Lite eight months before Pro — not because Lite is weak, because I hate explaining sus shots to my squad.',
   'patch-day':
-    'The checklist lives on my second monitor every Tuesday Kefir drops something.',
+    'The checklist lives on my second monitor every Tuesday Blizzard drops something.',
   skins:
     'Skin preview is client-only — learned that the awkward way streaming to two viewers.',
   hwid:
     'Spoof flow here matches what support made me do on a ticket, not a YouTube montage.',
-  esp: 'ESP distances in the shots are what I run in Looty Bay, not max-range rage settings.',
-  'are-rob-run-cheats-safe':
+  esp: 'ESP distances in the shots are what I run in Arcade, not max-range rage settings.',
+  'are-overwatch-2-cheats-safe':
     'No “safe forever” claim — this is the honest talk we give before checkout, not after a ban.',
 };
 
@@ -53,7 +53,7 @@ export function getBlogContextNote(post: BlogPostFull): string {
 const OUTROS = [
   'Stale numbers after a patch? Glance at the homepage status line before you reopen the loader — Discord moves faster when you paste build version, not vibes.',
   'If checkout already went through and the portal looks empty, wait five minutes and refresh once. Still broken? Support wants order email and tier (Lite or Pro), not a screen recording of your whole desktop.',
-  'We test on Windows Steam builds. If your mate runs a cracked port or an ancient GPU driver, half this guide will not line up — fix the boring stuff first.',
+  'We test on Windows Battle.net builds. If your mate runs a cracked port or an ancient GPU driver, half this guide will not line up — fix the boring stuff first.',
 ];
 
 export function getBlogEditorOutro(post: BlogPostFull): string {

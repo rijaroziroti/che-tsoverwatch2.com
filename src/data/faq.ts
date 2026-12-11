@@ -31,8 +31,8 @@ function link(text: string, href: string): string {
 }
 /** Plain tier names, avoid repeating the same anchor text across many FAQ answers. */ const lite = "Lite";
 const pro = "Pro";
-const productsHub = link("ROB RUN cheat products hub", ROUTES.products);
-const productsHubAlt = link("main ROB RUN products catalog", ROUTES.products);
+const productsHub = link("Overwatch 2 cheat products hub", ROUTES.products);
+const productsHubAlt = link("main Overwatch 2 products catalog", ROUTES.products);
 const productsHubGuides = link(
   "tier pages on the products hub",
   ROUTES.products,
@@ -45,25 +45,25 @@ const hwidAlt = link(
 const ugc = link("UGC appeal workspace", productPath("ugc"));
 const ugcAlt = link("UGC ban-appeal tool page", productPath("ugc"));
 const ugcInit = link("UGC recovery options", productPath("ugc"));
-const skin = link("ROB RUN skin changer", "/go/skin-changer/");
+const skin = link("Overwatch 2 skin changer", "/go/skin-changer/");
 const skinAlt = link("Pro tier (combat modules)", productPath("pro"));
 const faqPage = link("pre-purchase FAQ hub", ROUTES.faq);
 const faqPageAlt = link("complete buying FAQ index", ROUTES.faq);
-const blog = link("ROB RUN buy guides archive", ROUTES.blog);
+const blog = link("Overwatch 2 buy guides archive", ROUTES.blog);
 const litePage = link("Lite ESP and map overlay tier page", ROUTES.productsLite);
 const proPage = link("Pro aimbot tier page", ROUTES.productsPro);
 const guideFeatures = link(
-  "ROB RUN cheats features guide",
+  "Overwatch 2 cheats features guide",
   blogPostPath("features"),
 );
 const guideLiteVsPro = link("Lite vs Pro guide", blogPostPath("lite-vs-pro"));
 const guideEsp = link("ESP and map overlay setup guide", blogPostPath("esp"));
 const guidePatch = link(
-  "ROB RUN patch day checklist",
+  "Overwatch 2 patch day checklist",
   blogPostPath("patch-day"),
 );
 const guideBuy = link(
-  "how to buy ROB RUN cheats in 2026",
+  "how to buy Overwatch 2 cheats in 2026",
   blogPostPath("buy-guide"),
 );
 const guideExternal = link("external cheat guide", blogPostPath("external"));
@@ -80,7 +80,7 @@ const guideHwid = link(
   blogPostPath("hwid"),
 );
 const guideEacInit = link(
-  "Easy Anti-Cheat (EAC) failed to initialize troubleshooting guide",
+  "Blizzard anti-cheat failed to initialize troubleshooting guide",
   blogPostPath("eac-error"),
 );
 const guideRecoil = link("aimbot and soft aim guide", blogPostPath("aimbot"));
@@ -89,9 +89,9 @@ export const siteFaqs: SiteFaqItem[] = [
     id: "status",
     topic: "setup",
     icon: "faqStatus",
-    q: "Where do I check if ROB RUN cheats are online?",
+    q: "Where do I check if Overwatch 2 cheats are online?",
     a: a(
-      "The status line is on getrobruncheats.net and in the Discord #status channel. Always check it after a ROB RUN update, a major patch, or a Easy Anti-Cheat (EAC) update.",
+      "The status line is on cheatsoverwatch2.com and in the Discord #status channel. Always check it after a Overwatch 2 update, a major patch, or a Blizzard anti-cheat update.",
     ),
   },
   {
@@ -100,16 +100,16 @@ export const siteFaqs: SiteFaqItem[] = [
     icon: "faqAfterBuy",
     q: "What happens after I buy?",
     a: a(
-      "Your portal unlocks the loader, setup guide and config library via our checkout. Follow the guide before launching ROB RUN, and start the loader before the game so Easy Anti-Cheat (EAC) sees a clean launch order.",
+      "Your portal unlocks the loader, setup guide and config library via our checkout. Follow the guide before launching Overwatch 2, and start the loader before the game so Blizzard anti-cheat sees a clean launch order.",
     ),
   },
   {
     id: "ban-risk",
     topic: "safety",
     icon: "faqBanRisk",
-    q: "Can I get banned using ROB RUN cheats?",
+    q: "Can I get banned using Overwatch 2 cheats?",
     a: a(
-      "Yes, any third-party software carries risk. Easy Anti-Cheat (EAC), server-side checks and admin reports all evolve, and ROB RUN bans can follow your Steam account and hardware. Read the current status and accept the risk before use.",
+      "Yes, any third-party software carries risk. Blizzard anti-cheat, server-side checks and admin reports all evolve, and Overwatch 2 bans can follow your Battle.net account and hardware. Read the current status and accept the risk before use.",
     ),
   },
   {
@@ -118,7 +118,7 @@ export const siteFaqs: SiteFaqItem[] = [
     icon: "faqPlatforms",
     q: "Which platforms are supported?",
     a: a(
-      "ROB RUN on Steam for PC, Windows 10/11 64-bit only. ROB RUN console editions, macOS and Linux are not supported.",
+      "Overwatch 2 on Battle.net for PC, Windows 10/11 64-bit only. Overwatch 2 console editions, macOS and Linux are not supported.",
     ),
   },
   {
@@ -135,14 +135,14 @@ export const siteFaqs: SiteFaqItem[] = [
     topic: "products",
     icon: "faqProductsPage",
     q: "Where are products and utilities listed?",
-    a: `${productsHub} lists ${link("ROB RUN Cheats in the catalog", productPath("pro"))}, ${link("HWID Spoofer in the catalog", productPath("hwid-spoofer"))}, and ${link("UGC in the catalog", productPath("ugc"))} with feature lists and checkout via our partner.`,
+    a: `${productsHub} lists ${link("Overwatch 2 Cheats in the catalog", productPath("pro"))}, ${link("HWID Spoofer in the catalog", productPath("hwid-spoofer"))}, and ${link("UGC in the catalog", productPath("ugc"))} with feature lists and checkout via our partner.`,
   },
   {
     id: "what-is-esp",
     topic: "esp",
     icon: "faqWhatIsEsp",
-    q: "What is ROB RUN ESP and what does it show?",
-    a: `Player ESP draws boxes, names, stamina, distance and role outlines through walls and cover. It also marks opponents, objectives, cover angles, ziplines, NPCs and cops, and off-angle lurkers. ${lite} covers the full awareness overlay. ${pro} and ${pro} add soft aim on top. Setup details are in the ${guideEsp}. Browse the ${litePage} for module lists.`,
+    q: "What is Overwatch 2 ESP and what does it show?",
+    a: `Player ESP draws boxes, names, stamina, distance and role outlines through walls and cover. It also marks opponents, objectives, cover angles, ziplines, bots and enemies, and off-angle lurkers. ${lite} covers the full awareness overlay. ${pro} and ${pro} add soft aim on top. Setup details are in the ${guideEsp}. Browse the ${litePage} for module lists.`,
     scopes: ["lite", "pro"],
   },
   {
@@ -165,7 +165,7 @@ export const siteFaqs: SiteFaqItem[] = [
     topic: "scripts",
     icon: "faqWhichTierScripts",
     q: "Which tier includes Aimbot and Shot timing assist?",
-    a: `${pro} ships soft aim / precision aimbot, target select, recoil helpers and shot timing assist. ${pro} includes everything in Pro plus loot farm helpers and Skin unlock. ${lite} has no aim assist, it is overlay only.`,
+    a: `${pro} ships soft aim / precision aimbot, target select, recoil helpers and shot timing assist. ${pro} includes everything in Pro plus objective helpers and Skin unlock. ${lite} has no aim assist, it is overlay only.`,
     scopes: ["pro"],
   },
   {
@@ -180,8 +180,8 @@ export const siteFaqs: SiteFaqItem[] = [
     id: "no-shot timing",
     topic: "scripts",
     icon: "faqWhichTierScripts",
-    q: "How does shot timing assist work in ROB RUN?",
-    a: `Shot timing assist compensates for gunfight variance with per-weapon profiles, rifle, SMG, shotgun and pistol presets. Keep compensation below 100% so shots still look natural, and test each lineup in open city before risking a live online heists queue.`,
+    q: "How does shot timing assist work in Overwatch 2?",
+    a: `Shot timing assist compensates for team fight variance with per-weapon profiles, rifle, SMG, shotgun and pistol presets. Keep compensation below 100% so shots still look natural, and test each lineup in quick play before risking a live Competitive queue.`,
     scopes: ["pro"],
   },
   {
@@ -196,7 +196,7 @@ export const siteFaqs: SiteFaqItem[] = [
     topic: "plans",
     icon: "faqEliteSlots",
     q: "When are Pro checkout slots limited?",
-    a: `Slot caps keep patch delivery fast after ROB RUN or Easy Anti-Cheat updates. Check live status at /status/ before checkout, or read ${guideLiteVsPro}.`,
+    a: `Slot caps keep patch delivery fast after Overwatch 2 or Blizzard anti-cheat updates. Check live status at /status/ before checkout, or read ${guideLiteVsPro}.`,
     scopes: ["pro"],
   },
   {
@@ -210,9 +210,9 @@ export const siteFaqs: SiteFaqItem[] = [
     id: "undetected",
     topic: "safety",
     icon: "faqUndetected",
-    q: "Are ROB RUN hacks guaranteed?",
+    q: "Are Overwatch 2 hacks guaranteed?",
     a: a(
-      "No. Online is a point-in-time label on the homepage status banner, not a permanent guarantee. Re-check after every ROB RUN or ROB RUN patch. Stop if status shows updating, testing or detected, and never play on your main account while status is unclear.",
+      "No. Online is a point-in-time label on the homepage status banner, not a permanent guarantee. Re-check after every Overwatch 2 or Overwatch 2 patch. Stop if status shows updating, testing or detected, and never play on your main account while status is unclear.",
     ),
   },
   {
@@ -221,7 +221,7 @@ export const siteFaqs: SiteFaqItem[] = [
     icon: "faqEspSafer",
     q: "Is ESP-only safer than aimbot?",
     a: a(
-      "ESP is quieter than an obvious aimbot or perfect green-timing pattern in a replay, but it is still a cheat. Opponents, clips and Easy Anti-Cheat (EAC) do not ignore overlays because aim assist is off. Conservative presets and sensible reaction timing reduce reports.",
+      "ESP is quieter than an obvious aimbot or perfect green-timing pattern in a replay, but it is still a cheat. Opponents, clips and Blizzard anti-cheat do not ignore overlays because aim assist is off. Conservative presets and sensible reaction timing reduce reports.",
     ),
   },
   {
@@ -229,7 +229,7 @@ export const siteFaqs: SiteFaqItem[] = [
     topic: "products",
     icon: "faqHwidWhen",
     q: "When do I need the HWID Spoofer?",
-    a: `Use ${hwid} when a fresh Steam account gets blocked instantly on one PC but works on another, a hardware-level restriction. It is not for account-only bans; see ${ugcAlt} for appeal workflows instead.`,
+    a: `Use ${hwid} when a fresh Battle.net account gets blocked instantly on one PC but works on another, a hardware-level restriction. It is not for account-only bans; see ${ugcAlt} for appeal workflows instead.`,
     scopes: ["hwid-spoofer"],
   },
   {
@@ -237,21 +237,21 @@ export const siteFaqs: SiteFaqItem[] = [
     topic: "safety",
     icon: "faqHwidWhen",
     q: "Do I need a new account and a spoofer after an game ban?",
-    a: `Usually both: a new Steam account with ROB RUN, plus ${hwidAlt} if the ban is tied to your hardware. Read the ${guideHwid} before buying anything, and never reuse the banned account on your main PC.`,
+    a: `Usually both: a new Battle.net account with Overwatch 2, plus ${hwidAlt} if the ban is tied to your hardware. Read the ${guideHwid} before buying anything, and never reuse the banned account on your main PC.`,
   },
   {
     id: "ugc-what",
     topic: "products",
     icon: "faqUgcWhat",
     q: "What is UGC?",
-    a: `${ugc} (Unban & Governance Control) is an appeal workspace for EAC and game bans and Steam restrictions, custom workflows and case tracking, not a guaranteed unban service.`,
+    a: `${ugc} (Unban & Governance Control) is an appeal workspace for anti-cheat and game bans and Battle.net restrictions, custom workflows and case tracking, not a guaranteed unban service.`,
     scopes: ["ugc"],
   },
   {
     id: "skin-changer",
     topic: "products",
     icon: "faqSkinChanger",
-    q: "Does Skin unlock modify my Steam inventory?",
+    q: "Does Skin unlock modify my Battle.net inventory?",
     a: `${skin} previews character skins and cosmetics, decals and cosmetic packs locally on your client. Other players see your real inventory. Skin unlock ships with ${pro}, see the ${guideLiteVsPro} for what is included.`,
     scopes: ["pro"],
   },
@@ -259,15 +259,15 @@ export const siteFaqs: SiteFaqItem[] = [
     id: "external-loader",
     topic: "products",
     icon: "faqExternalLoader",
-    q: "Is the loader injected into the ROB RUN install?",
-    a: `ROB RUN Cheats runs external with cloud config sync, no files are written into the ROB RUN install directory. Easy Anti-Cheat (EAC) risk still applies. See the ${guideExternal} and ${productsHubAlt}.`,
+    q: "Is the loader injected into the Overwatch 2 install?",
+    a: `Overwatch 2 Cheats runs external with cloud config sync, no files are written into the Overwatch 2 install directory. Blizzard anti-cheat risk still applies. See the ${guideExternal} and ${productsHubAlt}.`,
   },
   {
     id: "blog-vs-cheats",
     topic: "blog",
     icon: "faqBlogVsCheats",
-    q: "Are practice-mode commands the same as ROB RUN cheats?",
-    a: `No. Built-in practice/admin commands only work where you have host rights. Paid ROB RUN cheats are separate products for live heists and cop chases, see the ${proPage} and the ${guideAdmin}.`,
+    q: "Are practice-mode commands the same as Overwatch 2 cheats?",
+    a: `No. Built-in practice/admin commands only work where you have host rights. Paid Overwatch 2 cheats are separate products for live matches and team fights, see the ${proPage} and the ${guideAdmin}.`,
   },
   {
     id: "blog-setup",
@@ -303,17 +303,17 @@ export const siteFaqs: SiteFaqItem[] = [
     id: "eac-update",
     topic: "safety",
     icon: "faqEacUpdate",
-    q: "What should I do after a Easy Anti-Cheat (EAC) or ROB RUN update?",
+    q: "What should I do after a Blizzard anti-cheat or Overwatch 2 update?",
     a: a(
-      "Check getrobruncheats.net status and Discord #status. Do not launch until the banner shows online. Reload your loader, then use conservative presets and test in open city first. The ROB RUN patch day checklist covers the full routine.",
+      "Check cheatsoverwatch2.com status and Discord #status. Do not launch until the banner shows online. Reload your loader, then use conservative presets and test in quick play first. The Overwatch 2 patch day checklist covers the full routine.",
     ),
   },
   {
     id: "eac-init",
     topic: "setup",
     icon: "faqEacUpdate",
-    q: "Easy Anti-Cheat (EAC) says it failed to initialize, is that a ban?",
-    a: `Usually not. It is most often a broken Easy Anti-Cheat (EAC) install, a service conflict or a blocked driver. Verify ROB RUN files in Steam, reinstall Easy Anti-Cheat (EAC) from the ROB RUN install and restart before assuming a ban. See the ${guideEacInit}; if it is a real ban, check ${ugcInit}.`,
+    q: "Blizzard anti-cheat says it failed to initialize, is that a ban?",
+    a: `Usually not. It is most often a broken Blizzard anti-cheat install, a service conflict or a blocked driver. Verify Overwatch 2 files in Battle.net, reinstall Blizzard anti-cheat from the Overwatch 2 install and restart before assuming a ban. See the ${guideEacInit}; if it is a real ban, check ${ugcInit}.`,
   },
   {
     id: "discord-help",
@@ -321,15 +321,15 @@ export const siteFaqs: SiteFaqItem[] = [
     icon: "faqDiscordHelp",
     q: "How do I get install help?",
     a: a(
-      "Open Discord after purchase with your order email, Windows version and ROB RUN client build. Staff walk through loader setup live.",
+      "Open Discord after purchase with your order email, Windows version and Overwatch 2 client build. Staff walk through loader setup live.",
     ),
   },
   {
     id: "server-types",
     topic: "plans",
     icon: "faqServerModes",
-    q: "Do tiers work on heists, robber runs and open city?",
-    a: `Yes, ${lite} and ${pro} include presets for heists, robber runs and open city in the portal. Tune ESP distance, aim FOV and smoothing before your first lane duel or objective push.`,
+    q: "Do tiers work on matches, ranked queues and quick play?",
+    a: `Yes, ${lite} and ${pro} include presets for matches, ranked queues and quick play in the portal. Tune ESP distance, aim FOV and smoothing before your first lane duel or objective push.`,
   },
   {
     id: "zoom-hack",
@@ -351,17 +351,17 @@ export const siteFaqs: SiteFaqItem[] = [
     id: "auto-farm",
     topic: "scripts",
     icon: "faqAutoFarm",
-    q: "Which tier includes loot farm helpers?",
-    a: `Loot farm helpers ship on ${pro}. ${lite} stays ESP-only without farm automation.`,
+    q: "Which tier includes objective helpers?",
+    a: `Objective helpers ship on ${pro}. ${lite} stays ESP-only without farm automation.`,
     scopes: ["pro"],
   },
   {
     id: "private-cheats",
     topic: "safety",
     icon: "faqPrivateCheats",
-    q: "What are private ROB RUN cheats?",
+    q: "What are private Overwatch 2 cheats?",
     a: a(
-      "Private means per-user keys and maintained builds, not public zip packs. ROB RUN Cheats ships portal delivery for ESP, aim assist and map overlay tiers.",
+      "Private means per-user keys and maintained builds, not public zip packs. Overwatch 2 Cheats ships portal delivery for ESP, aim assist and map overlay tiers.",
     ),
   },
   {
@@ -389,10 +389,10 @@ export function getAllFaqs(): SiteFaqItem[] {
 }
 /** Shared FAQ block copy + filters (home, /faq/, products, blog). */ export const SITE_FAQ_SECTION_COPY =
   {
-    eyebrow: "ROB RUN topics",
-    title: "Browse ROB RUN cheat answers by category",
+    eyebrow: "Overwatch 2 topics",
+    title: "Browse Overwatch 2 cheat answers by category",
     subtitle:
-      "Filter ROB RUN plans, ESP, aimbot, products, setup and buy-guide answers.",
+      "Filter Overwatch 2 plans, ESP, aimbot, products, setup and buy-guide answers.",
   } as const;
 export const SITE_FAQ_FILTER_TOPICS: FaqTopic[] = [
   "all",
@@ -451,9 +451,9 @@ const blogTopicFaqs: Record<string, SiteFaqItem[]> = {
       id: "blog-guide-start",
       topic: "blog",
       icon: "faqBlogGuideStart",
-      q: "Should I use practice-mode commands in live Story or online heists?",
+      q: "Should I use practice-mode commands in live Quick Play or Competitive?",
       a: a(
-        "No. open city-mode and offline trainer tools only work when you host open city offline. Live online heists, heists and cop chases need separate ROB RUN cheats from getrobruncheats.net tiers, and carries ban risk.",
+        "No. quick play-mode and offline trainer tools only work when you host quick play offline. Live Competitive, matches and team fights need separate Overwatch 2 cheats from cheatsoverwatch2.com tiers, and carries ban risk.",
       ),
     },
     {
@@ -469,7 +469,7 @@ const blogTopicFaqs: Record<string, SiteFaqItem[]> = {
       icon: "faqBlogGuideStatus",
       q: "Is this guide still valid after a patch?",
       a: a(
-        "Check the article date and the status line. Patch-day articles note when modules change, Discord #status has the latest build notes after each ROB RUN update or major patch.",
+        "Check the article date and the status line. Patch-day articles note when modules change, Discord #status has the latest build notes after each Overwatch 2 update or major patch.",
       ),
     },
   ],
@@ -487,9 +487,9 @@ const blogTopicFaqs: Record<string, SiteFaqItem[]> = {
       id: "blog-setup-lobby",
       topic: "blog",
       icon: "faqBlogSetupLobby",
-      q: "Should I test in the open city first?",
+      q: "Should I test in the quick play first?",
       a: a(
-        "Yes. Load conservative presets in open city or low-pop bot matches before busy heists, robber runs and PvPs. Tune aim FOV, smoothing and ESP distance caps over several sessions.",
+        "Yes. Load conservative presets in quick play or low-pop bot matches before busy matches, ranked queues and PvPs. Tune aim FOV, smoothing and ESP distance caps over several sessions.",
       ),
     },
   ],
@@ -507,7 +507,7 @@ const blogTopicFaqs: Record<string, SiteFaqItem[]> = {
       id: "blog-updates-eac",
       topic: "blog",
       icon: "faqBlogSecVac",
-      q: "How fast do builds update after a ROB RUN patch?",
+      q: "How fast do builds update after a Overwatch 2 patch?",
       a: `Pro builds get priority delivery when slots are open; Lite follows once the build is verified. Do not launch until the banner is green, see the ${guidePatch}.`,
     },
   ],
@@ -516,9 +516,9 @@ const blogTopicFaqs: Record<string, SiteFaqItem[]> = {
       id: "blog-trouble-eac",
       topic: "blog",
       icon: "faqBlogSecVac",
-      q: "Is a Easy Anti-Cheat (EAC) error always a ban?",
+      q: "Is a Blizzard anti-cheat error always a ban?",
       a: a(
-        "No. Start with Steam file verification, a Easy Anti-Cheat (EAC) reinstall and a clean restart. A ban message names the account or hardware; startup errors usually do not.",
+        "No. Start with Battle.net file verification, a Blizzard anti-cheat reinstall and a clean restart. A ban message names the account or hardware; startup errors usually do not.",
       ),
     },
   ],
@@ -557,7 +557,7 @@ const defaultBlogFaqs: SiteFaqItem[] = [
     icon: "faqBlogDefault3",
     q: "Will settings in this article work next patch?",
     a: a(
-      "Check status after ROB RUN update. Portal presets update with patch notes, reload configs instead of copying old sliders.",
+      "Check status after Overwatch 2 update. Portal presets update with patch notes, reload configs instead of copying old sliders.",
     ),
   },
 ];
@@ -598,7 +598,7 @@ export function getBlogFaqs(tag: string, slug: string): SiteFaqItem[] {
       topic: "products",
       icon: "faqBlogSlugHwid",
       q: "Does this article replace HWID or UGC products?",
-      a: `Recovery and Easy Anti-Cheat (EAC) guides complement ${link("HWID recovery product details", productPath("hwid-spoofer"))} and ${link("UGC case-tracking page", productPath("ugc"))}, read product pages for workflow scope and realistic outcomes.`,
+      a: `Recovery and Blizzard anti-cheat guides complement ${link("HWID recovery product details", productPath("hwid-spoofer"))} and ${link("UGC case-tracking page", productPath("ugc"))}, read product pages for workflow scope and realistic outcomes.`,
     });
   }
   if (slug.includes("stream")) {
@@ -629,7 +629,7 @@ export const compareRows = [
     pro: true,
   },
   {
-    feature: "Player outlines & crew tags",
+    feature: "Player outlines & team tags",
     icon: "skeletonEsp" as const,
     lite: true,
     pro: true,
@@ -695,7 +695,7 @@ export const compareRows = [
     pro: true,
   },
   {
-    feature: "Playstyle profiles (heists, robber runs, open city)",
+    feature: "Playstyle profiles (matches, ranked queues, quick play)",
     icon: "stepCrosshair" as const,
     lite: false,
     pro: true,
@@ -707,7 +707,7 @@ export const compareRows = [
     pro: true,
   },
   {
-    feature: "loot farm helpers",
+    feature: "objective helpers",
     icon: "compareAutoFarm" as const,
     lite: false,
     pro: false,

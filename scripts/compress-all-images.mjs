@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(root, 'public');
-const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rob-run-compress-'));
+const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'overwatch-2-compress-'));
 
 const IMAGE_DIRS = [path.join(publicDir, 'images', 'blog')];
 
@@ -178,7 +178,7 @@ console.log('rewrote favicon.ico');
 
 const logoPng = fs.readFileSync(path.join(publicDir, 'logo.png'));
 const b64 = logoPng.toString('base64');
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="ROB RUN Cheat">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Overwatch 2 Cheat">
   <image href="data:image/png;base64,${b64}" width="128" height="128"/>
 </svg>
 `;
@@ -187,7 +187,7 @@ fs.writeFileSync(path.join(publicDir, 'logo.svg'), svg);
 console.log('rewrote favicon.svg, logo.svg');
 
 // Compress jpg icon if present
-const jpg = path.join(publicDir, 'rob-run-icon.jpg');
+const jpg = path.join(publicDir, 'overwatch-2-icon.jpg');
 if (fs.existsSync(jpg)) {
   const before = fs.statSync(jpg).size;
   const buf = await sharp(jpg).jpeg({ quality: 78, mozjpeg: true }).toBuffer();
@@ -196,7 +196,7 @@ if (fs.existsSync(jpg)) {
     saved += before - buf.length;
     beforeTotal += before;
     afterTotal += buf.length;
-    console.log(`  rob-run-icon.jpg ${Math.round(before / 1024)}KB → ${Math.round(buf.length / 1024)}KB`);
+    console.log(`  overwatch-2-icon.jpg ${Math.round(before / 1024)}KB → ${Math.round(buf.length / 1024)}KB`);
   }
 }
 

@@ -1,7 +1,25 @@
 export type { BlogBlock, BlogPostFull } from './blog/types';
-export { blogPosts } from './blog/posts';
+export { blogPosts as rawBlogPosts } from './blog/posts';
 
-import { blogPosts } from './blog/posts';
+import { blogPosts as rawBlogPosts } from './blog/posts';
+import {
+  altForBlogCoverPath,
+  defaultBlogCoverAlt,
+  resolveBlogGuideCover,
+} from './blog/covers';
+
+function enrichBlogPost(post: (typeof rawBlogPosts)[number]): (typeof rawBlogPosts)[number] {
+  const image = resolveBlogGuideCover(post.slug, post.image);
+  const imageAlt =
+    post.imageAlt ??
+    altForBlogCoverPath(image, post.title) ??
+    defaultBlogCoverAlt(post.title);
+  const body = post.body.filter((block) => block.type !== 'image');
+  return { ...post, image, imageAlt, body };
+}
+
+/** All guides with on-domain covers and no inline duplicate images in body. */
+export const blogPosts = rawBlogPosts.map(enrichBlogPost);
 
 export function getBlogPost(slug: string) {
   return blogPosts.find((p) => p.slug === slug);
@@ -11,9 +29,14 @@ export function getAllBlogSlugs() {
   return blogPosts.map((p) => p.slug);
 }
 
-/** Posts that compete in search — companions use supportOf + noindex. */
-export function isIndexableBlogPost(post: (typeof blogPosts)[number]) {
+/** Primary guides for featured slots — supporting posts remain fully indexable. */
+export function isPrimaryBlogPost(post: (typeof blogPosts)[number]) {
   return !post.supportOf;
+}
+
+/** @deprecated use isPrimaryBlogPost for featured lists */
+export function isIndexableBlogPost(post: (typeof blogPosts)[number]) {
+  return isPrimaryBlogPost(post);
 }
 
 export function getFeaturedBlogPost() {

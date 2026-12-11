@@ -9,7 +9,9 @@ import ContentSections from '../components/ContentSections.astro';
 import SeoRelatedLinks from '../components/SeoRelatedLinks.astro';
 import { resolvePageSeo } from '../config/seo';
 import { organizationSchema, websiteSchema } from '../utils/schema';
+import { heroGameplayImages } from '../data/heroGameplayImages';
 const seo = resolvePageSeo('/');
+const heroLcp = heroGameplayImages[0]?.src ?? '';
 ---
 
 <BaseLayout
@@ -20,14 +22,9 @@ const seo = resolvePageSeo('/');
     organizationSchema(),
   ]}
 >
-  <link
-    slot="head"
-    rel="preload"
-    as="image"
-    href="/images/blog/robrun-police-garage-512.webp"
-    type="image/webp"
-    fetchpriority="high"
-  />
+  {heroLcp ? (
+    <link slot="head" rel="preload" as="image" href={heroLcp} type="image/webp" fetchpriority="high" />
+  ) : null}
   <HeroSection />
   <FeaturesSection />
   <QuickStartSection />
@@ -35,6 +32,6 @@ const seo = resolvePageSeo('/');
   <WhySetupSection />
   <ContentSections />
   <div class="mx-auto max-w-6xl px-5 pb-16">
-    <SeoRelatedLinks title="Explore ROB RUN Cheats pages" />
+    <SeoRelatedLinks title="Explore Overwatch 2 Cheats pages" />
   </div>
 </BaseLayout>

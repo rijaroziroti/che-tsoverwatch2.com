@@ -16,8 +16,8 @@
 }
 
 .blog-card:hover {
-  border-color: color-mix(in oklch, var(--primary) 35%, var(--border));
-  box-shadow: 0 4px 12px 0 rgb(0 0 0 / 0.18);
+  border-color: color-mix(in oklch, var(--primary) 22%, var(--border));
+  box-shadow: 0 3px 10px 0 rgb(0 0 0 / 0.1);
 }
 
 .blog-card__media {

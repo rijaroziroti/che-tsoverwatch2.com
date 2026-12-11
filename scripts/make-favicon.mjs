@@ -102,7 +102,7 @@ writeFileSync(path.join(root, 'public/favicon.ico'), pngToIco([p16, p32, p48]));
 
 const mark128 = await (await resizeLogo(base, 128)).png().toBuffer();
 const png64 = mark128.toString('base64');
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="ROB RUN Cheats">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Overwatch 2 Cheats">
   <image href="data:image/png;base64,${png64}" width="128" height="128"/>
 </svg>
 `;

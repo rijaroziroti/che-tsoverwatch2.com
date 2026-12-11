@@ -2,6 +2,7 @@
 import { t } from '../i18n';
 import { cheatPages } from '../data/products';
 import SectionHeader from './SectionHeader.astro';
+import '../styles/product-cheat-page.css';
 import CatalogCard from './CatalogCard.astro';
 import { cheatPath } from '../utils/path';
 import {
@@ -18,7 +19,7 @@ const s = t.cheats;
   <div class="mx-auto max-w-6xl px-5">
     <SectionHeader eyebrow={s.eyebrow} title={s.title} desc={s.subtitle} titleId="cheats-title" headingLevel="h2" centered />
 
-    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="catalog-grid catalog-grid--products-hub mt-12">
       {cheatPages.map((cheat) => (
         <CatalogCard
           eyebrow={catalogCardEyebrow(cheat.slug, cheat.tier)}

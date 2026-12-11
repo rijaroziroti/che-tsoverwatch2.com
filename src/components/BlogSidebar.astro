@@ -36,7 +36,7 @@ const toc = post.body
   }));
 
 const productLinks: { label: string; href: string; icon: IconName }[] = [
-  { label: 'ROB RUN products hub', href: ROUTES.products, icon: 'sidebarHub' },
+  { label: 'Overwatch 2 products hub', href: ROUTES.products, icon: 'sidebarHub' },
   { label: 'How to buy guide', href: blogPostPath('buy-guide'), icon: 'sidebarElite' },
   { label: 'Pro tier page', href: ROUTES.productsPro, icon: 'sidebarElite' },
   { label: 'Skin unlock guide', href: blogPostPath('skins'), icon: 'sidebarSkin' },
@@ -122,12 +122,12 @@ const productLinks: { label: string; href: string; icon: IconName }[] = [
     </ul>
     <Button
       as="a"
-      href={checkoutPath('robRun')}
+      href={checkoutPath('overwatch2')}
       variant="primary"
       size="sm"
       class="blog-sidebar__cta mt-2.5 w-full min-w-0 justify-start"
       aria-label={t.ui.checkoutAria}
-      {...externalLinkProps(checkoutPath('rob-run'))}
+      {...externalLinkProps(checkoutPath('overwatch-2'))}
     >
       <span class="truncate">Open product checkout</span>
       <Icon name="arrowRight" size={16} class="shrink-0" />

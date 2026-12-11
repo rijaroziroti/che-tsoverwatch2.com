@@ -16,7 +16,8 @@ async function optimizeDir(relativeDir) {
       (file) =>
         /\.(png|webp)$/i.test(file) &&
         !/-\d+\.webp$/i.test(file) &&
-        !/-og\.webp$/i.test(file), // social crops stay 1200×630 only
+        !/-og\.webp$/i.test(file) &&
+        !/^overwatch-2-/.test(file), // fetch-ow2-library-images.mjs already emits sizes
     );
 
   for (const file of files) {
@@ -30,6 +31,15 @@ async function optimizeDir(relativeDir) {
         .webp({ quality: 68, effort: 6, smartSubsample: true })
         .toFile(output);
       console.log(`Wrote ${path.relative(root, output)}`);
+    }
+
+    const ogOutput = path.join(dir, `${base}-og.webp`);
+    if (!fs.existsSync(ogOutput)) {
+      await sharp(input)
+        .resize({ width: 1200, height: 630, fit: 'cover', position: 'centre' })
+        .webp({ quality: 78, effort: 6, smartSubsample: true })
+        .toFile(ogOutput);
+      console.log(`Wrote ${path.relative(root, ogOutput)}`);
     }
   }
 }

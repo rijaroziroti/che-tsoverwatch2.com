@@ -1,133 +1,149 @@
-/** * Unique titles, meta descriptions (≤150 chars), and on-page H1/H2 per route. * Aligned to ROB RUN cheat SERPs: ESP, aimbot, radar, loot ESP, EAC, HWID. */ export interface PageSeoEntry {
+/**
+ * Unique titles, meta descriptions (≤150 chars), and on-page H1/H2 per route.
+ * Aligned to Overwatch 2 cheat SERPs: ESP, aimbot, radar, anti-cheat, HWID.
+ */
+export interface PageSeoEntry {
   title: string;
   description: string;
   h1: string;
-  /** Optional visible subheading (e.g. blog index). */ h2?: string;
+  /** Optional visible subheading (e.g. blog index). */
+  h2?: string;
 }
+
 export const META_DESC_MAX = 150;
+
 export const PAGE_SEO: Record<string, PageSeoEntry> = {
-  "/": {
-    title: "ROB RUN Cheats 2026 | ESP, Aimbot & HWID Spoofer",
+  '/': {
+    title: 'Overwatch 2 Cheats 2026 | ESP, Soft Aim & Spoofer',
     description:
-      "ROB RUN cheats for Steam PC—Lite ESP, Pro soft aim, spoofer and skin tools. Check live status, compare tiers, buy when the loader is online.",
-    h1: "ROB RUN Cheats & Hacks",
+      'Lite ESP, Pro soft aim, HWID spoofer & skin tools for Battle.net PC. Check live status, pick a tier, checkout when the loader is online.',
+    h1: 'Overwatch 2 Cheats',
+    h2: 'Undetected ESP, Aimbot & Wallhack',
   },
-  "/products/rob-run-cheats/": {
-    title: "Buy ROB RUN Cheats | Lite ESP, Pro Aimbot & Spoofer",
+  '/products/overwatch-2-cheats/': {
+    title: 'Buy Overwatch 2 Cheats | Lite, Pro & Utilities',
     description:
-      "Compare ROB RUN cheat tiers, Lite ESP, Pro soft aim, skin changer, HWID spoofer & UGC. Checkout and patch-day updates.",
-    h1: "Buy ROB RUN Cheats",
+      'Compare OW2 cheat tiers—Lite ESP, Pro aimbot, skin changer, HWID spoofer & UGC. Live status, secure checkout, patch-day loader updates.',
+    h1: 'Buy Overwatch 2 Cheats for PC',
+    h2: 'ESP, Aimbot & HWID Spoofer',
   },
-  "/products/rob-run-cheats/lite/": {
-    title: "ROB RUN Lite Cheats | ESP & Map Overlay",
+  '/products/overwatch-2-cheats/lite/': {
+    title: 'Overwatch 2 Lite Cheats | ESP Wallhack & Radar',
     description:
-      "ROB RUN Lite hacks: player ESP, map overlay and FOV camera for heists and cop chases. Entry tier without soft aim on Windows Steam.",
-    h1: "ROB RUN Lite Hacks, ESP & Map Overlay",
+      'OW2 Lite: player ESP, map overlay & FOV cam for Quick Play and Ranked. Entry tier without soft aim—Windows Battle.net checkout.',
+    h1: 'Overwatch 2 ESP Cheat — Wallhack & Radar',
   },
-  "/products/rob-run-cheats/pro/": {
-    title: "ROB RUN Pro Cheats | Soft Aim & ESP Suite",
+  '/products/overwatch-2-cheats/pro/': {
+    title: 'Overwatch 2 Pro Cheats | Soft Aim + Full ESP',
     description:
-      "ROB RUN Pro hacks: soft aim, aim assist and full Lite ESP on Windows Steam. Popular tier for heists, robber runs and PvP.",
-    h1: "ROB RUN Pro Hacks, Soft Aim & ESP",
+      'OW2 Pro adds humanized soft aim on top of Lite ESP. Popular pick for Ranked and team fights on Battle.net PC—check status first.',
+    h1: 'Overwatch 2 Aimbot Cheats — Soft Aim & ESP',
   },
-  "/products/rob-run-cheats/unlock-all/": {
-    title: "ROB RUN Skin Changer | Local Cosmetic Preview",
+  '/products/overwatch-2-cheats/unlock-all/': {
+    title: 'Overwatch 2 Skin Changer | Local Skin Preview',
     description:
-      "Buy ROB RUN skin changer: preview skins and cosmetics locally on your client. Standalone checkout, see limits before you buy.",
-    h1: "ROB RUN Skin Changer & Unlock All",
+      'Preview OW2 skins and cosmetics on your client for clips and testing. Standalone checkout—see what others see online before you buy.',
+    h1: 'Overwatch 2 Skin Changer Hack — Unlock Skins',
   },
-  "/products/rob-run-cheats/hwid-spoofer/": {
-    title: "ROB RUN HWID Spoofer | Beat Easy Anti-Cheat HWID Ban",
+  '/products/overwatch-2-cheats/hwid-spoofer/': {
+    title: 'Overwatch 2 HWID Spoofer | After Hardware Ban',
     description:
-      "Reset disk, MAC & GPU IDs after EAC hardware flags. ROB RUN HWID spoofer with portal setup guides and Discord support on getrobruncheats.net.",
-    h1: "ROB RUN HWID Spoofer, Reset Hardware Ban",
+      'Rotate disk, MAC & GPU IDs after Blizzard hardware flags. OW2 HWID spoofer with portal guides and Discord setup help.',
+    h1: 'Overwatch 2 HWID Spoofer — Bypass Hardware Ban',
   },
-  "/products/rob-run-cheats/ugc/": {
-    title: "ROB RUN UGC Tools | Account & Ban Appeal Help",
+  '/products/overwatch-2-cheats/ugc/': {
+    title: 'Overwatch 2 UGC | Ban Appeal & Account Help',
     description:
-      "Organize Steam and EAC ban appeals with ROB RUN UGC recovery tools, case docs, status tracking & appeal workflows before you rebuy.",
-    h1: "ROB RUN UGC, Account Recovery & Appeals",
+      'Organize Battle.net ban appeals—case notes, docs & follow-up for OW2 account holds. Know limits before you rebuy cheats.',
+    h1: 'Overwatch 2 Ban Appeal & Account Recovery Tools',
   },
-  "/products/rob-run-cheats/utilities/": {
-    title: "ROB RUN Utilities | HWID Spoofer, UGC & Skin Unlock",
+  '/products/overwatch-2-cheats/utilities/': {
+    title: 'Overwatch 2 Utilities | Spoofer vs UGC',
     description:
-      "Buy ROB RUN utility cheats: HWID spoofer vs UGC recovery, skin changer, feature lists & checkout links.",
-    h1: "ROB RUN Cheat Utilities, HWID & UGC",
+      'Pick HWID spoofer or UGC recovery for OW2 access problems. Compare features, requirements & checkout paths in one place.',
+    h1: 'Overwatch 2 Cheat Utilities — Spoofer & Recovery',
   },
-  "/blog/": {
-    title: "ROB RUN Cheat Guides 2026 | ESP, Aimbot & Setup",
+  '/blog/': {
+    title: 'Overwatch 2 Cheat Guides | ESP, Aimbot & Setup',
     description:
-      "ROB RUN hacks guides: aimbot vs ESP, loot radar, EAC patch day, HWID reset & checkout, written for Windows Steam buyers.",
-    h1: "ROB RUN Cheat & Hack Guides",
-    h2: "ESP, Aimbot & HWID Help",
+      'OW2 buyer guides: ESP vs aimbot, patch-day checks, HWID resets, checkout safety & Ranked presets for Battle.net PC.',
+    h1: 'Overwatch 2 cheats guides',
+    h2: 'Aimbot, ESP wallhack & loader setup',
   },
-  "/forum/": {
-    title: "ROB RUN Cheats Forum | ESP, Tier & Patch Q&A",
+  '/forum/': {
+    title: 'Overwatch 2 Cheats Forum | Buyer Q&A',
     description:
-      "Community Q&A for ROB RUN on PC, ESP presets, soft aim smoothing, EAC errors, Lite vs Pro tiers and loader setup tips.",
-    h1: "ROB RUN Cheats Forum, Buyer Q&A",
+      'Real threads on OW2 ESP tuning, Lite vs Pro, patch downtime, HWID bans & loader fixes—summaries link to full guides.',
+    h1: 'Overwatch 2 Cheats Forum',
+    h2: 'ESP, loader & patch talk',
   },
-  "/reviews/": {
-    title: "ROB RUN Cheats Reviews 2026 | Lite, Pro & Spoofer",
+  '/reviews/': {
+    title: 'Overwatch 2 Cheats Reviews | Buyer Feedback',
     description:
-      "Verified-style buyer notes for ROB RUN Lite, Pro, HWID spoofer & utilities after checkout, what worked, patch speed & support quality.",
-    h1: "ROB RUN Cheats Reviews & Ratings",
+      'Honest OW2 buyer notes on Lite, Pro, spoofer & utilities—setup time, patch speed, support replies & what still annoys people.',
+    h1: 'Overwatch 2 Cheats Reviews',
+    h2: 'Verified Buyer Ratings',
   },
-  "/faq/": {
-    title: "ROB RUN Cheats FAQ | Ban Risk, EAC & Checkout",
+  '/faq/': {
+    title: 'Overwatch 2 Cheats FAQ | Bans, Loader & Tiers',
     description:
-      "Answers before you buy ROB RUN hacks: Windows setup, Steam-only play, ban risk, loader delivery, HWID spoofer use & refund rules.",
-    h1: "ROB RUN Cheats FAQ",
+      'Pre-purchase OW2 answers: Windows setup, Battle.net-only play, ban risk, loader delivery, HWID tools & refund basics.',
+    h1: 'Overwatch 2 Cheats FAQ',
+    h2: 'Setup, Loader & Tiers',
   },
-  "/terms/": {
-    title: "ROB RUN Cheats Terms of Sale | License & Refunds",
+  '/terms/': {
+    title: 'Terms of Sale | Overwatch 2 Cheats Store',
     description:
-      "License terms for ROB RUN hack purchases, personal use, delivery, refunds, ban disclaimer and acceptable use on getrobruncheats.net.",
-    h1: "Terms of Sale",
+      'License rules for OW2 hack purchases—personal use, delivery, refunds, ban disclaimer & acceptable use on cheatsoverwatch2.com.',
+    h1: 'Terms of Sale',
   },
-  "/about/": {
-    title: "About ROB RUN Cheats | getrobruncheats.net Store",
+  '/about/': {
+    title: 'About Us | cheatsoverwatch2.com',
     description:
-      "Who runs ROB RUN Cheats: tiered ESP & aimbot products, utilities, patch-day loader updates and 24/7 Discord buyer support.",
-    h1: "About ROB RUN Cheats",
+      'Who runs OW2 Cheats: tiered ESP & aim products, utilities, patch-day updates & Discord support when the loader acts up.',
+    h1: 'About Overwatch 2 Cheats',
   },
-  "/status/": {
-    title: "Live Status | ROB RUN Cheats Loader Online",
+  '/status/': {
+    title: 'OW2 Cheat Status | Loader Online Check',
     description:
-      "Check whether ROB RUN Lite, Pro, skin changer, HWID spoofer and UGC tools are online before checkout or launch.",
-    h1: "Live status",
+      'See if Overwatch 2 Lite, Pro, skin changer, HWID spoofer & UGC are online before you pay or launch the loader.',
+    h1: 'Overwatch 2 Cheat Loader Status — Live Online Check',
   },
-  "/support/": {
-    title: "ROB RUN Cheats Support | Loader & Checkout Help",
+  '/support/': {
+    title: 'Overwatch 2 Support | Loader & Checkout Help',
     description:
-      "Discord support for ROB RUN loaders, EAC init errors, HWID spoofer setup, missing portal access. Open a ticket with order ID ready.",
-    h1: "ROB RUN Cheats Support",
+      'Discord tickets for OW2 loader errors, spoofer setup & missing portal keys. Have your order ID ready when you write.',
+    h1: 'Overwatch 2 Cheats Support — Loader & Checkout Help',
   },
-  "/privacy/": {
-    title: "Privacy Policy | getrobruncheats.net",
+  '/privacy/': {
+    title: 'Privacy Policy | cheatsoverwatch2.com',
     description:
-      "How getrobruncheats.net uses cookies, analytics, Discord tickets and checkout partners, and what data we retain when you browse or buy.",
-    h1: "Privacy Policy",
+      'How we use cookies, analytics, Discord tickets & checkout partners—and what we keep when you browse or buy OW2 tools.',
+    h1: 'Privacy Policy',
   },
-  "/404/": {
-    title: "Page Not Found | ROB RUN Cheats",
+  '/404/': {
+    title: 'Page Not Found | Overwatch 2 Cheats',
     description:
-      "This page is missing. Head back to ROB RUN cheats, products, buy guides or support on getrobruncheats.net.",
-    h1: "Page not found",
+      'That link is dead. Head back to OW2 products, guides, status or support on cheatsoverwatch2.com.',
+    h1: 'Page not found',
   },
 };
+
 export function normalizeSeoPath(pathname: string): string {
-  let path = pathname || "/";
-  if (!path.startsWith("/")) path = `/${path}`;
-  if (path !== "/" && !path.endsWith("/")) path = `${path}/`;
+  let path = pathname || '/';
+  if (!path.startsWith('/')) path = `/${path}`;
+  if (path !== '/' && !path.endsWith('/')) path = `${path}/`;
   return path;
 }
+
 export function getPageSeoEntry(pathname: string): PageSeoEntry | undefined {
   return PAGE_SEO[normalizeSeoPath(pathname)];
 }
+
 export function getPageH1(pathname: string): string | undefined {
   return getPageSeoEntry(pathname)?.h1;
 }
+
 export function getPageH2(pathname: string): string | undefined {
   return getPageSeoEntry(pathname)?.h2;
 }

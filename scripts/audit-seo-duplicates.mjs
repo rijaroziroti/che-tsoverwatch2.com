@@ -1,12 +1,20 @@
 /**
- * Finds duplicate titles/descriptions and cannibalization risks after build.
+ * Finds duplicate titles/descriptions and indexing rule violations after build.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  BLOG_REDIRECT_DUPLICATES,
+  BLOG_SUPPORT_OF,
+  FORUM_MIRROR_THREADS,
+  FORUM_UNIQUE_THREADS,
+} from './seo-support-config.mjs';
+
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const failures = [];
+const ORIGIN = 'https://cheatsoverwatch2.com';
 
 function walkHtml(dir, out = []) {
   if (!fs.existsSync(dir)) return out;
@@ -23,6 +31,20 @@ function bucket(map, key, val) {
   const k = key.trim().toLowerCase();
   if (!map.has(k)) map.set(k, []);
   map.get(k).push(val);
+}
+
+function robotsMeta(html) {
+  const m =
+    html.match(/name=["']robots["'][^>]+content=["']([^"']+)["']/i) ||
+    html.match(/content=["']([^"']+)["'][^>]+name=["']robots["']/i);
+  return m?.[1] ?? '';
+}
+
+function canonicalHref(html) {
+  const m =
+    html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i) ||
+    html.match(/href=["']([^"']+)["'][^>]+rel=["']canonical["']/i);
+  return m?.[1]?.trim() ?? '';
 }
 
 if (!fs.existsSync(dist)) {
@@ -46,68 +68,93 @@ for (const file of htmlFiles) {
 }
 
 for (const [title, paths] of titles) {
-  if (paths.length > 1) failures.push(`Duplicate <title> (${paths.length}): "${title.slice(0, 70)}" → ${paths.join(', ')}`);
+  if (paths.length > 1) {
+    failures.push(
+      `Duplicate <title> (${paths.length}): "${title.slice(0, 70)}" → ${paths.join(', ')}`,
+    );
+  }
 }
 
 for (const [desc, paths] of descs) {
   if (paths.length > 1 && desc.length > 30) {
-    failures.push(`Duplicate meta description (${paths.length}) → ${paths.slice(0, 4).join(', ')}${paths.length > 4 ? '…' : ''}`);
+    failures.push(
+      `Duplicate meta description (${paths.length}) → ${paths.slice(0, 4).join(', ')}${paths.length > 4 ? '…' : ''}`,
+    );
   }
 }
 
-import { BLOG_SUPPORT_OF } from './seo-support-config.mjs';
+const sm = fs.existsSync(path.join(dist, 'sitemap-0.xml'))
+  ? fs.readFileSync(path.join(dist, 'sitemap-0.xml'), 'utf8')
+  : '';
 
-const ORIGIN = 'https://getrobruncheats.net';
-
-for (const { slug, canonical } of BLOG_SUPPORT_OF) {
+for (const { slug } of BLOG_SUPPORT_OF) {
   const htmlPath = path.join(dist, 'blog', slug, 'index.html');
   if (!fs.existsSync(htmlPath)) {
-    failures.push(`supportOf page missing from build: ${slug}`);
+    failures.push(`supporting blog page missing from build: ${slug}`);
     continue;
   }
   const html = fs.readFileSync(htmlPath, 'utf8');
-  if (!/name=["']robots["'][^>]+noindex/i.test(html) && !/content=["'][^"']*noindex/i.test(html)) {
-    failures.push(`supportOf missing noindex: /blog/${slug}/`);
+  const selfUrl = `${ORIGIN}/blog/${slug}/`;
+  if (/noindex/i.test(robotsMeta(html))) {
+    failures.push(`supporting blog must be indexable: /blog/${slug}/`);
   }
-  const canonUrl = `${ORIGIN}${canonical.startsWith('/') ? canonical : `/${canonical}`}`;
-  if (!html.includes(`href="${canonUrl}"`)) {
-    failures.push(`supportOf canonical ≠ ${canonical}: /blog/${slug}/`);
+  if (canonicalHref(html) !== selfUrl) {
+    failures.push(`supporting blog canonical must be self: /blog/${slug}/`);
   }
-  const sm = fs.existsSync(path.join(dist, 'sitemap-0.xml'))
-    ? fs.readFileSync(path.join(dist, 'sitemap-0.xml'), 'utf8')
-    : '';
-  const url = `${ORIGIN}/blog/${slug}/`;
-  if (sm.includes(url)) failures.push(`supportOf post in sitemap: ${slug}`);
+  if (!sm.includes(selfUrl)) failures.push(`supporting blog missing from sitemap: ${slug}`);
 }
 
-const forumSrc = fs.readFileSync(path.join(root, 'src/data/forum.ts'), 'utf8');
-const forumSection = forumSrc.split('export const forumPosts')[1] ?? '';
-for (const m of forumSection.matchAll(/slug:\s*"([^"]+)"[\s\S]*?sourcePath:\s*"([^"]+)"/g)) {
-  const slug = m[1];
-  const canonical = m[2];
+for (const { slug, canonical } of FORUM_MIRROR_THREADS) {
   const htmlPath = path.join(dist, 'forum', slug, 'index.html');
   if (!fs.existsSync(htmlPath)) continue;
   const html = fs.readFileSync(htmlPath, 'utf8');
-  if (!/noindex/i.test(html)) failures.push(`forum mirror missing noindex: /forum/${slug}/`);
-  const canonUrl = `${ORIGIN}${canonical}`;
-  if (!html.includes(`href="${canonUrl}"`)) {
-    failures.push(`forum canonical ≠ ${canonical}: /forum/${slug}/`);
+  if (!/noindex/i.test(robotsMeta(html))) {
+    failures.push(`thin forum mirror must be noindex: /forum/${slug}/`);
   }
+  const canonUrl = `${ORIGIN}${canonical}`;
+  if (canonicalHref(html) !== canonUrl) {
+    failures.push(`thin forum canonical ≠ ${canonical}: /forum/${slug}/`);
+  }
+  const forumUrl = `${ORIGIN}/forum/${slug}/`;
+  if (sm.includes(forumUrl)) failures.push(`thin forum in sitemap: ${slug}`);
 }
 
-const eliteInSitemap = /rob-run-cheats\/elite/.test(
-  fs.existsSync(path.join(dist, 'sitemap-0.xml'))
-    ? fs.readFileSync(path.join(dist, 'sitemap-0.xml'), 'utf8')
-    : '',
-);
+for (const slug of FORUM_UNIQUE_THREADS) {
+  const htmlPath = path.join(dist, 'forum', slug, 'index.html');
+  if (!fs.existsSync(htmlPath)) continue;
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  const selfUrl = `${ORIGIN}/forum/${slug}/`;
+  if (/noindex/i.test(robotsMeta(html))) {
+    failures.push(`unique forum must be indexable: /forum/${slug}/`);
+  }
+  if (canonicalHref(html) !== selfUrl) {
+    failures.push(`unique forum canonical must be self: /forum/${slug}/`);
+  }
+  if (!sm.includes(selfUrl)) failures.push(`unique forum missing from sitemap: ${slug}`);
+}
+
+const eliteInSitemap = /overwatch-2-cheats\/elite/.test(sm);
 if (eliteInSitemap) failures.push('Elite product URL in sitemap');
 
+for (const slug of BLOG_REDIRECT_DUPLICATES) {
+  const htmlPath = path.join(dist, 'blog', slug, 'index.html');
+  if (!fs.existsSync(htmlPath)) continue;
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  if (!/noindex/i.test(robotsMeta(html))) {
+    failures.push(`blog redirect duplicate must be noindex: /blog/${slug}/`);
+  }
+  const selfUrl = `${ORIGIN}/blog/${slug}/`;
+  if (sm.includes(selfUrl)) failures.push(`blog redirect duplicate in sitemap: ${slug}`);
+}
+
 if (failures.length) {
-  console.error('SEO duplicate / cannibalization issues:\n');
-  for (const f of failures.slice(0, 25)) console.error(` - ${f}`);
-  if (failures.length > 25) console.error(` … and ${failures.length - 25} more`);
+  console.error('SEO duplicate / indexing issues:\n');
+  for (const f of failures.slice(0, 30)) console.error(` - ${f}`);
+  if (failures.length > 30) console.error(` … and ${failures.length - 30} more`);
   process.exit(1);
 }
 
 console.log(`PASS  No duplicate titles/descriptions among ${htmlFiles.length} HTML files`);
-console.log(`PASS  supportOf + forum mirrors: noindex, canonical, sitemap (${BLOG_SUPPORT_OF.length} blog companions)`);
+console.log(
+  `PASS  Indexing: ${BLOG_SUPPORT_OF.length} supporting blogs indexable; ${FORUM_MIRROR_THREADS.length} thin forum mirrors excluded; ${FORUM_UNIQUE_THREADS.length} unique forum threads indexable`,
+);

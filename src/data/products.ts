@@ -61,47 +61,47 @@ export interface ProductPage {
     "hwid",
     "eac-error",
     "patch-day",
-    "rob-run-anti-cheat-undetected",
+    "overwatch-2-anti-cheat-undetected",
   ],
   ugc: ["eac-error", "hwid", "buy-guide"],
   "unlock-all": ["skins", "features", "stream-proof"],
 };
-const productBase = "/products/rob-run-cheats/";
+const productBase = "/products/overwatch-2-cheats/";
 const defaultAcquisitionSteps: AcquisitionStep[] = [
   {
     num: "01",
     title: "Review current status",
-    desc: "Check the status line on getrobruncheats.net and Discord #status before purchase, especially after a ROB RUN patch or client update.",
+    desc: "Check the status line on cheatsoverwatch2.com and Discord #status before purchase, especially after a Overwatch 2 patch or client update.",
   },
   {
     num: "02",
     title: "Choose your access tier",
-    desc: "Select Lite or Pro ROB RUN hacks, or the utility that matches your goal. Review the feature list before checkout via our checkout.",
+    desc: "Select Lite or Pro Overwatch 2 hacks, or the utility that matches your goal. Review the feature list before checkout via our checkout.",
   },
   {
     num: "03",
     title: "Contact the team",
-    desc: "Open Discord and confirm availability, Steam platform, and payment details with your order email ready.",
+    desc: "Open Discord and confirm availability, Battle.net platform, and payment details with your order email ready.",
   },
   {
     num: "04",
     title: "Follow guided setup",
-    desc: "Use only the operator portal, patch loader, and setup guide. Test in open city or a private session, load presets, then play heists, robber runs or PvP.",
+    desc: "Use only the operator portal, patch loader, and setup guide. Test in quick play or a private session, load presets, then play matches, ranked queues or PvP.",
   },
 ];
 function acquisitionFor(productName: string): ProductAcquisition {
   return { title: `How to get ${productName}`, steps: defaultAcquisitionSteps };
 }
 const sharedGoodToKnow =
-  "ROB RUN and Easy Anti-Cheat (EAC) receive frequent updates, especially on major ROB RUN patch days. Confirm module availability on the live status panel at getrobruncheats.net before you purchase or launch. Overlay behavior may differ between heists, robber runs, PvP and open city after patches.";
+  "Overwatch 2 and Blizzard anti-cheat receive frequent updates, especially on major Overwatch 2 patch days. Confirm module availability on the live status panel at cheatsoverwatch2.com before you purchase or launch. Overlay behavior may differ between matches, ranked queues, PvP and quick play after patches.";
 const sharedLimitations =
-  "Third-party software in ROB RUN can violate Steam and ROB RUN Terms of Service and lead to game bans, online bans or account action. You use this software at your own risk. Compatibility and availability can change after game, Easy Anti-Cheat (EAC), or Windows updates without notice.";
+  "Third-party software in Overwatch 2 can violate Battle.net and Overwatch 2 Terms of Service and lead to game bans, online bans or account action. You use this software at your own risk. Compatibility and availability can change after game, Blizzard anti-cheat, or Windows updates without notice.";
 const wtSystemRequirements: SystemRequirement[] = [
   {
     icon: "reqWindows",
     text: "Supported 64-bit edition of Windows 10 or Windows 11.",
   },
-  { icon: "reqSteam", text: "ROB RUN via Steam with latest patches applied." },
+  { icon: "reqSteam", text: "Overwatch 2 via Battle.net with latest patches applied." },
   {
     icon: "reqSettings",
     text: "Administrator access for loader installation and patch updates.",
@@ -112,7 +112,7 @@ const wtSystemRequirements: SystemRequirement[] = [
   },
   {
     icon: "reqCpu",
-    text: "A system that meets ROB RUN published hardware requirements.",
+    text: "A system that meets Overwatch 2 published hardware requirements.",
   },
 ];
 type GalleryKey = keyof typeof galleryRaw;
@@ -206,13 +206,13 @@ function slugFromHref(href: string): string {
     .replace(productBase, "")
     .replace(/^\//, "")
     .replace(/\/$/, "");
-  return segment || "rob-run";
+  return segment || "overwatch-2";
 }
 const tierAbout: Record<string, ProductPage["about"]> = {
   lite: [
     {
       type: "p",
-      text: "ROB RUN Lite is built for players who want information first. In ROB RUN, knowing where opponents, flank lurkers and open space are before you commit wins more duels than raw aim, Lite gives you that edge without soft aim automation.",
+      text: "Overwatch 2 Lite is built for players who want information first. In Overwatch 2, knowing where opponents, flank lurkers and open space are before you commit wins more duels than raw aim, Lite gives you that edge without soft aim automation.",
     },
     { type: "h2", text: "Low-profile by design" },
     {
@@ -223,7 +223,7 @@ const tierAbout: Record<string, ProductPage["about"]> = {
   pro: [
     {
       type: "p",
-      text: "ROB RUN Pro is the sweet spot for players who compete often. Soft aim, aim assist and recoil helpers help you win attacking duels without obvious snap patterns, when you tune smoothing and FOV using our portal presets.",
+      text: "Overwatch 2 Pro is the sweet spot for players who compete often. Soft aim, aim assist and recoil helpers help you win attacking duels without obvious snap patterns, when you tune smoothing and FOV using our portal presets.",
     },
     { type: "h2", text: "Match tools + awareness combined" },
     {
@@ -234,12 +234,12 @@ const tierAbout: Record<string, ProductPage["about"]> = {
   elite: [
     {
       type: "p",
-      text: "ROB RUN Elite is the private build for players who want everything, loot farm helpers, combat assist, skin unlock, full ESP suite and direct developer support. Limited slots keep the build maintainable and patch cycles fast.",
+      text: "Overwatch 2 Elite is the private build for players who want everything, objective helpers, combat assist, skin cosmetics, full ESP suite and direct developer support. Limited slots keep the build maintainable and patch cycles fast.",
     },
     { type: "h2", text: "Use Elite responsibly" },
     {
       type: "p",
-      text: "Elite power demands disciplined profiles. Test in open city first, start with portal conservative presets, and scale up over days, not minutes. Staff in Discord help Elite users tune before their first heists, robber runs or online heists session.",
+      text: "Elite power demands disciplined profiles. Test in quick play first, start with portal conservative presets, and scale up over days, not minutes. Staff in Discord help Elite users tune before their first matches, ranked queues or Competitive session.",
     },
   ],
 };
@@ -248,7 +248,7 @@ const tierBodies: Record<string, ProductPage["body"]> = {
     { type: "h2", text: "Included modules" },
     {
       type: "p",
-      text: "Player ESP with distance and name tags, opponent positioning and stamina markers, AI and pressing-trigger highlights, radar overlay, FOV changer, and stream-safe overlay hiding. Config presets for heists, robber runs, PvP and open city ship in the portal, load before you queue.",
+      text: "Player ESP with distance and name tags, opponent positioning and stamina markers, AI and pressing-trigger highlights, radar overlay, FOV changer, and stream-safe overlay hiding. Config presets for matches, ranked queues, PvP and quick play ship in the portal, load before you queue.",
     },
     { type: "h2", text: "Upgrade path" },
     {
@@ -260,19 +260,19 @@ const tierBodies: Record<string, ProductPage["body"]> = {
     { type: "h2", text: "Soft aim and aim assist" },
     {
       type: "p",
-      text: "Soft aim, aim assist and shot prediction with curve and power helpers, target selector and per-weapon profiles for rifle, SMG, shotgun and pistol. Smoothing and FOV limits keep shots natural in heists and cop chases. Start with portal presets, not max sliders.",
+      text: "Soft aim, aim assist and shot prediction with curve and power helpers, target selector and per-weapon profiles for rifle, SMG, shotgun and pistol. Smoothing and FOV limits keep shots natural in matches and team fights. Start with portal presets, not max sliders.",
     },
     { type: "h2", text: "Recommended pairing" },
     {
       type: "p",
-      text: "Pro is the most popular tier at getrobruncheats.net, enough combat assist for busy heists and cop chases queues. Pair with our soft aim guide in the blog before your first session.",
+      text: "Pro is the most popular tier at cheatsoverwatch2.com, enough combat assist for busy matches and team fights queues. Pair with our soft aim guide in the blog before your first session.",
     },
   ],
   elite: [
     { type: "h2", text: "Full assist and progression suite" },
     {
       type: "p",
-      text: "Loot farm helpers, combat assist, skin unlock and the full ESP suite with enemy and map alerts. Use open city or a private session before live Story or online heists play, Elite power requires disciplined profiles, not rage settings.",
+      text: "Objective helpers, combat assist, skin cosmetics and the full ESP suite with enemy and map alerts. Use quick play or a private session before live Quick Play or Competitive play, Elite power requires disciplined profiles, not rage settings.",
     },
     { type: "h2", text: "Availability" },
     {
@@ -286,7 +286,7 @@ const utilityBodies: Record<string, ProductPage["body"]> = {
     { type: "h2", text: "When you need it" },
     {
       type: "p",
-      text: "Use when fresh Steam accounts fail instantly on one PC but work elsewhere, classic hardware ban enforcement after an game ban action. Do not use for account-only bans; see [UGC](/products/rob-run-cheats/ugc/) instead.",
+      text: "Use when fresh Battle.net accounts fail instantly on one PC but work elsewhere, classic hardware ban enforcement after an game ban action. Do not use for account-only bans; see [UGC](/products/overwatch-2-cheats/ugc/) instead.",
     },
     { type: "h2", text: "Full workflow" },
     {
@@ -298,12 +298,12 @@ const utilityBodies: Record<string, ProductPage["body"]> = {
     { type: "h2", text: "What UGC covers" },
     {
       type: "p",
-      text: "UGC (Unban & Governance Control) is an appeal workspace for Steam restrictions, Easy Anti-Cheat (EAC) and online bans, trade holds and security flags. Build custom workflows, automate dispute steps and track case status from one dashboard, not a guaranteed unban service.",
+      text: "UGC (Unban & Governance Control) is an appeal workspace for Battle.net restrictions, Blizzard anti-cheat and online bans, trade holds and security flags. Build custom workflows, automate dispute steps and track case status from one dashboard, not a guaranteed unban service.",
     },
     { type: "h2", text: "Realistic expectations" },
     {
       type: "p",
-      text: "Some game bans cannot be reversed. UGC organizes evidence and follow-ups for Kefir review. Pair with [HWID Spoofer](/products/rob-run-cheats/hwid-spoofer/) when hardware is flagged, or a new account when reputation is burned.",
+      text: "Some game bans cannot be reversed. UGC organizes evidence and follow-ups for Blizzard review. Pair with [HWID Spoofer](/products/overwatch-2-cheats/hwid-spoofer/) when hardware is flagged, or a new account when reputation is burned.",
     },
   ],
   "unlock-all": [
@@ -347,16 +347,16 @@ const productContent: Record<
       "Team color filter",
       "Opponent pressure alerts",
       "FOV changer",
-      "Story / online heists preset config",
-      "PvP / open city preset config",
+      "Quick Play / Competitive preset config",
+      "PvP / quick play preset config",
       "Cloud config backup",
       "Patch auto-updater",
     ],
     overview: {
-      title: "Built around a clear ROB RUN awareness workflow",
+      title: "Built around a clear Overwatch 2 awareness workflow",
       paragraphs: [
-        "ROB RUN Lite focuses on player ESP, player & NPC outlines, map markers, radar overlay and FOV changer, everything you need to read the match and find space without soft aim automation. Modules are grouped in the portal so you can tune distance, colors, and stream-proof mode before you queue.",
-        "Lite is the entry path for heists, robber runs and open city players who want awareness with minimal report risk. No soft aim, no automation helpers, just readable overlays maintained every patch at getrobruncheats.net.",
+        "Overwatch 2 Lite focuses on player ESP, player & bot outlines, map markers, radar overlay and FOV changer, everything you need to read the match and find space without soft aim automation. Modules are grouped in the portal so you can tune distance, colors, and stream-proof mode before you queue.",
+        "Lite is the entry path for matches, ranked queues and quick play players who want awareness with minimal report risk. No soft aim, no automation helpers, just readable overlays maintained every patch at cheatsoverwatch2.com.",
       ],
     },
   },
@@ -377,16 +377,16 @@ const productContent: Record<
       "Smoothing & delay tuning",
       "Silent-safe default presets",
       "Opponent press alerts",
-      "open city test profile",
+      "quick play test profile",
       "Cloud config backup",
       "Patch auto-updater",
       "Discord operator support",
     ],
     overview: {
-      title: "Built around a clear ROB RUN match workflow",
+      title: "Built around a clear Overwatch 2 match workflow",
       paragraphs: [
-        "ROB RUN Pro adds soft aim, aim assist, recoil helpers and weapon profiles on top of every Lite module. Per-role profiles, smoothing and activation keys live in one match tab, tuned for heists and cop chases when you start with portal presets, not max sliders.",
-        "Pro is the most popular tier: enough assist for busy heists and cop chases queues. Target selector and aim assist keep you clinical in the box while settings stay human at default values.",
+        "Overwatch 2 Pro adds soft aim, aim assist, recoil helpers and weapon profiles on top of every Lite module. Per-role profiles, smoothing and activation keys live in one match tab, tuned for matches and team fights when you start with portal presets, not max sliders.",
+        "Pro is the most popular tier: enough assist for busy matches and team fights queues. Target selector and aim assist keep you clinical in the box while settings stay human at default values.",
       ],
     },
   },
@@ -403,7 +403,7 @@ const productContent: Record<
     systemRequirements: wtSystemRequirements,
     fullFeatures: [
       "All Lite + Pro modules",
-      "Loot farm helpers",
+      "Objective helpers",
       "Loot farm route pathing",
       "Auto pack & reward tracker",
       "Match assist",
@@ -420,17 +420,17 @@ const productContent: Record<
       "Private slot access",
     ],
     overview: {
-      title: "Built around a full ROB RUN operator workflow",
+      title: "Built around a full Overwatch 2 operator workflow",
       paragraphs: [
-        "Elite tier is the top match package on this site, every Lite and Pro module plus loot farm helpers, skin unlock, priority patch delivery and the full ESP suite.",
-        "Elite slots are limited so patch cycles stay fast and builds stay maintainable. Direct dev support in Discord helps you tune conservative profiles before joining Story or online heists matches. Check the status banner on getrobruncheats.net before purchase.",
+        "Elite tier is the top match package on this site, every Lite and Pro module plus objective helpers, skin cosmetics, priority patch delivery and the full ESP suite.",
+        "Elite slots are limited so patch cycles stay fast and builds stay maintainable. Direct dev support in Discord helps you tune conservative profiles before joining Quick Play or Competitive matches. Check the status banner on cheatsoverwatch2.com before purchase.",
       ],
     },
   },
   "hwid-spoofer": {
     images: slide("gpMenuVisuals", "gpGroundEsp", "gpMenuMisc"),
     goodToKnow:
-      "Run the compatibility scan in the portal before spoofing. Create a Windows restore point first. Verify identifiers changed after a cold reboot before launching ROB RUN.",
+      "Run the compatibility scan in the portal before spoofing. Create a Windows restore point first. Verify identifiers changed after a cold reboot before launching Overwatch 2.",
     limitations:
       "Spoofing does not help account-only bans. Never stack two spoof tools. Shared or work PCs may not be suitable. You accept all risk from driver-level changes.",
     systemRequirements: [
@@ -444,7 +444,7 @@ const productContent: Record<
       },
       {
         icon: "reqShieldGuide",
-        text: "Follow the portal setup guide before launching ROB RUN after spoofing.",
+        text: "Follow the portal setup guide before launching Overwatch 2 after spoofing.",
       },
       {
         icon: "reqWifi",
@@ -466,8 +466,8 @@ const productContent: Record<
     overview: {
       title: "Built around a clear hardware recovery workflow",
       paragraphs: [
-        "This ROB RUN HWID spoofer helps players recover when Easy Anti-Cheat (EAC) flags PC hardware but the Steam account is still clean. Disk and MAC profile tools ship with a restore-point checklist, compatibility scan, and post-spoof verification steps.",
-        "Use this path when fresh accounts fail instantly on one machine but work elsewhere, not for account-only bans. After spoofing, load a conservative cheat profile from getrobruncheats.net before joining a match.",
+        "This Overwatch 2 HWID spoofer helps players recover when Blizzard anti-cheat flags PC hardware but the Battle.net account is still clean. Disk and MAC profile tools ship with a restore-point checklist, compatibility scan, and post-spoof verification steps.",
+        "Use this path when fresh accounts fail instantly on one machine but work elsewhere, not for account-only bans. After spoofing, load a conservative cheat profile from cheatsoverwatch2.com before joining a match.",
       ],
     },
   },
@@ -480,7 +480,7 @@ const productContent: Record<
     systemRequirements: [
       {
         icon: "reqMailOrder",
-        text: "Order email used at checkout on getrobruncheats.net.",
+        text: "Order email used at checkout on cheatsoverwatch2.com.",
       },
       {
         icon: "reqShieldAccount",
@@ -505,7 +505,7 @@ const productContent: Record<
     overview: {
       title: "Built around account recovery and appeal workflows",
       paragraphs: [
-        "UGC (Unban & Governance Control) is our ROB RUN account recovery workspace, structured appeal workflows for Steam holds, game ban actions and platform restrictions, not instant unban guarantees.",
+        "UGC (Unban & Governance Control) is our Overwatch 2 account recovery workspace, structured appeal workflows for Battle.net holds, game ban actions and platform restrictions, not instant unban guarantees.",
         "Build custom dispute paths, track case status and rebuild your presence with smart restriction-management tools. Support walks you through each step via Discord when you need hands-on help.",
       ],
     },
@@ -515,7 +515,7 @@ const productContent: Record<
     goodToKnow:
       "Unlock All previews skins locally on your client. Other players in the match see your real inventory, not preview skins.",
     limitations:
-      "Local preview only, does not modify Steam inventory or store state. Other players cannot see previewed kits, accessories or emotes.",
+      "Local preview only, does not modify Battle.net inventory or store state. Other players cannot see previewed kits, accessories or emotes.",
     systemRequirements: wtSystemRequirements,
     fullFeatures: [
       "Skin swap",
@@ -531,7 +531,7 @@ const productContent: Record<
     overview: {
       title: "Built around a local cosmetic preview workflow",
       paragraphs: [
-        "This skin unlock / Unlock All utility lets you browse character skins and cosmetics locally in ROB RUN, searchable catalog, favorites, and squad loadout export without modifying live Steam purchases.",
+        "This skin cosmetics / Unlock All utility lets you browse character skins and cosmetics locally in Overwatch 2, searchable catalog, favorites, and squad loadout export without modifying live Battle.net purchases.",
         "Skins display on your client for testing and content creation. Other players see your actual inventory, not preview skins. Available standalone for cosmetic preview without match-assist modules.",
       ],
     },
@@ -542,7 +542,7 @@ function buildTierPages(): ProductPage[] {
     const slug = slugFromHref(cheat.href);
     const content = productContent[slug];
     const displayName =
-      cheat.name === "Lite" ? "ROB RUN Lite" : "ROB RUN Pro";
+      cheat.name === "Lite" ? "Overwatch 2 Lite" : "Overwatch 2 Pro";
     return {
       slug,
       kind: "tier",
@@ -633,7 +633,7 @@ export const shopCards: ShopCard[] = [
     title: "Lite",
     desc: "Player ESP, map overlay and FOV, see the map without aim assist.",
     href: liteHref,
-    buyUrl: checkoutPath("robRun"),
+    buyUrl: checkoutPath("overwatch2"),
     buyLabel: "Get access",
   },
   {
@@ -642,7 +642,7 @@ export const shopCards: ShopCard[] = [
     title: "Pro",
     desc: "Soft aim and profiles on top of every Lite ESP module.",
     href: proHref,
-    buyUrl: checkoutPath("robRun"),
+    buyUrl: checkoutPath("overwatch2"),
     buyLabel: "Get access",
     accent: "popular",
   },
@@ -660,7 +660,7 @@ export const shopCards: ShopCard[] = [
     id: "hwid-spoofer",
     eyebrow: "System utility",
     title: "Spoofer",
-    desc: "Rotate hardware IDs after an Easy Anti-Cheat (EAC) flag.",
+    desc: "Rotate hardware IDs after an Blizzard anti-cheat flag.",
     href: `${productBase}hwid-spoofer/`,
     buyUrl: checkoutPath("hwidSpoofer"),
     buyLabel: "Get Spoofer",
@@ -670,7 +670,7 @@ export const shopCards: ShopCard[] = [
     id: "ugc",
     eyebrow: "Account recovery",
     title: "UGC",
-    desc: "Structured appeals for Steam holds and account bans.",
+    desc: "Structured appeals for Battle.net holds and account bans.",
     href: `${productBase}ugc/`,
     buyUrl: checkoutPath("ugc"),
     buyLabel: "Get UGC",
@@ -680,7 +680,7 @@ export const shopCards: ShopCard[] = [
     id: "cloud-dma",
     eyebrow: "Hardware bridge",
     title: "Cloud DMA",
-    desc: "Cloud DMA add-on for players who want external hardware routing with ROB RUN tools.",
+    desc: "Cloud DMA add-on for players who want external hardware routing with Overwatch 2 tools.",
     href: `${productBase}utilities/`,
     buyUrl: checkoutPath("cloudDma"),
     buyLabel: "Get Cloud DMA",
@@ -721,6 +721,6 @@ export const productHub = {
   title: t.products.title,
   subtitle: t.products.subtitle,
   description:
-    "ROB RUN hacks for Steam PC: Lite ESP, Pro soft aim, skin changer, HWID spoofer, UGC recovery and Cloud DMA. Compare tiers and check status before ranked play.",
-  buyUrl: checkoutPath("robRun"),
+    "Overwatch 2 hacks for Battle.net PC: Lite ESP, Pro soft aim, skin changer, HWID spoofer, UGC recovery and Cloud DMA. Compare tiers and check status before ranked play.",
+  buyUrl: checkoutPath("overwatch2"),
 };

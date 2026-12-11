@@ -1,12 +1,20 @@
 # Static Astro site → Cloudflare Worker + assets.
-# Worker 301s legacy/www/http to https://getrobruncheats.net; assets serve dist/.
+# Dashboard (cheatsoverwatch2.com): Speed → Optimization — enable Brotli, Auto Minify (JS/CSS/HTML), and Polish.
+# Worker 301s legacy/www/http to https://cheatsoverwatch2.com; assets serve dist/.
 # run_worker_first is required so host redirects run before index.html is served.
-name = "getrobruncheats-net"
+name = "cheatsoverwatch2-net"
 main = "src/worker.ts"
 compatibility_date = "2026-10-26"
 
+# Build-time (Cloudflare dashboard or GitHub Actions): set secret INDEXNOW_KEY so
+# `npm run build` publishes /{key}.txt and runs IndexNow. See docs/DEPLOY.md.
+[vars]
+INDEXNOW_HOST = "cheatsoverwatch2.com"
+
 [build]
 command = "npm run build"
+# INDEXNOW_KEY must be configured as an encrypted variable in the Cloudflare
+# project Settings → Environment variables (Production), not committed to git.
 
 [assets]
 directory = "./dist"

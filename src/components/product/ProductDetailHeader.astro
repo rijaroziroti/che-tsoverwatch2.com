@@ -21,7 +21,7 @@ const seoH1 = getPageH1(pagePath);
 const displayName =
   seoH1 ??
   (product.kind === 'tier'
-    ? `ROB RUN ${product.name} Hacks`
+    ? `Overwatch 2 ${product.name} Hacks`
     : catalogCardTitle(product.slug, product.name));
 
 const badgePrimary =
@@ -29,7 +29,7 @@ const badgePrimary =
       ? 'HWID Spoofer'
       : product.slug === 'ugc'
         ? 'UGC recovery'
-        : product.badge || 'ROB RUN';
+        : product.badge || 'Overwatch 2';
 
 const badgeSecondary =
   product.category || product.tier || (product.kind === 'tier' ? 'Hacks' : 'Utility');

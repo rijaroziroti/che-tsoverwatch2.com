@@ -1,4 +1,5 @@
 ---
+import Icon from './icons/Icon.astro';
 import ResponsiveImage from './ResponsiveImage.astro';
 import { HERO_IMAGE_SIZES, HERO_IMAGE_WIDTHS } from '../utils/responsiveImage';
 import {
@@ -21,9 +22,11 @@ interface Props {
   id: string;
   variant?: 'default' | 'hero';
   desktopOnly?: boolean;
+  /** Homepage hero only — hover-reveal prev/next arrows */
+  showNavArrows?: boolean;
 }
 
-const { images, id, variant = 'default', desktopOnly = false } = Astro.props;
+const { images, id, variant = 'default', desktopOnly = false, showNavArrows = false } = Astro.props;
 const isHero = variant === 'hero';
 const imageSizes = isHero ? HERO_IMAGE_SIZES : '(min-width: 1024px) 640px, 100vw';
 const imageWidths = isHero ? HERO_IMAGE_WIDTHS : undefined;
@@ -81,6 +84,26 @@ const imageWidths = isHero ? HERO_IMAGE_WIDTHS : undefined;
       </>
     )}
   </Carousel>
+  {isHero && showNavArrows && images.length > 1 && (
+    <>
+      <button
+        type="button"
+        class="hero-carousel-arrow hero-carousel-arrow--prev"
+        data-hero-embla-prev
+        aria-label="Previous slide"
+      >
+        <Icon name="chevronLeft" size={22} />
+      </button>
+      <button
+        type="button"
+        class="hero-carousel-arrow hero-carousel-arrow--next"
+        data-hero-embla-next
+        aria-label="Next slide"
+      >
+        <Icon name="chevronRight" size={22} />
+      </button>
+    </>
+  )}
   {isHero && images.length > 1 && (
     <div
       class="pointer-events-none absolute inset-x-2 bottom-3 flex justify-center"

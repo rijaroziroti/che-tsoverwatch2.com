@@ -14,7 +14,7 @@ text = text
   .replace(/const elite =\s*\n\s*"Elite";\n/, '')
   .replace(/const elitePage = link\("[^"]+", productPath\("elite"\)\);\n/, '')
   .replace(/const guideElite = link\("[^"]+", blogPostPath\("elite"\)\);\n/, '')
-  .replace(/link\("Skin unlock in Elite", productPath\("elite"\)\)/, 'link("ROB RUN skin changer", "/go/skin-changer/")')
+  .replace(/link\("Skin unlock in Elite", productPath\("elite"\)\)/, 'link("Overwatch 2 skin changer", "/go/skin-changer/")')
   .replace(
     /link\(\s*\n\s*"Elite suite \(includes skin unlock\)",\s*\n\s*productPath\("elite"\),\s*\n\s*\)/,
     'link("Pro tier (combat modules)", productPath("pro"))',
@@ -39,12 +39,12 @@ text = text.replace(
 );
 
 text = text.replace(
-  /a: `Elite is a private build with direct dev support and priority patch delivery\. Slot caps keep patch cycles fast, especially on ROB RUN update and ROB RUN patch days\. Check the status banner before checkout, or read the \$\{guideLiteVsPro\}\.`/,
-  "a: `Slot caps keep patch delivery fast after ROB RUN or Easy Anti-Cheat updates. Check live status at /status/ before checkout, or read ${guideLiteVsPro}.`",
+  /a: `Elite is a private build with direct dev support and priority patch delivery\. Slot caps keep patch cycles fast, especially on Overwatch 2 update and Overwatch 2 patch days\. Check the status banner before checkout, or read the \$\{guideLiteVsPro\}\.`/,
+  "a: `Slot caps keep patch delivery fast after Overwatch 2 or Blizzard anti-cheat updates. Check live status at /status/ before checkout, or read ${guideLiteVsPro}.`",
 );
 
 text = text.replace(
-  /a: `Anyone who wants the live catalog cheat suite, loot farm helpers, Skin unlock, soft aim, ESP and priority patch delivery when slots are open\. Start on the \$\{proPage\}\.`/,
+  /a: `Anyone who wants the live catalog cheat suite, objective helpers, Skin unlock, soft aim, ESP and priority patch delivery when slots are open\. Start on the \$\{proPage\}\.`/,
   "a: `Buyers who want soft aim, timing helpers, farm modules, and skin previews in one license. Start on ${proPage} after ${guideLiteVsPro}.`",
 );
 

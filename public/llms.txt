@@ -1,45 +1,45 @@
-# ROB RUN Cheats
+# Overwatch 2 Cheats
 
-Windows Steam loaders: Lite ESP, Pro soft aim, skin preview, HWID spoofer, UGC appeals.
-Canonical site: https://getrobruncheats.net/
-Contact: support@getrobruncheats.net
+Windows Battle.net loaders: Lite ESP, Pro soft aim, skin preview, HWID spoofer, UGC appeals.
+Canonical site: https://cheatsoverwatch2.com/
+Contact: support@cheatsoverwatch2.com
 
 ## Primary pages
 
-- [Home](https://getrobruncheats.net/): Compare tiers; check status before queue.
-- [Live status](https://getrobruncheats.net/status/): Per-product online / testing / offline (maps to competitor “/status/rob-run” intent).
-- [Products hub](https://getrobruncheats.net/products/rob-run-cheats/): Lite, Pro, utilities, checkout.
-- [Lite](https://getrobruncheats.net/products/rob-run-cheats/lite/): Player ESP, role filters, map/minimap overlay, FOV helper, loot & vehicle markers, stream-proof overlay.
-- [Pro](https://getrobruncheats.net/products/rob-run-cheats/pro/): All Lite modules plus soft aim, bone select, smoothing, shot-timing assist, loot farm helpers, portal presets.
-- [Skin changer](https://getrobruncheats.net/products/rob-run-cheats/unlock-all/): Local cosmetic preview (standalone checkout).
-- [HWID spoofer](https://getrobruncheats.net/products/rob-run-cheats/hwid-spoofer/): Hardware ban recovery after EAC flags.
-- [UGC](https://getrobruncheats.net/products/rob-run-cheats/ugc/): Appeal workflows (not instant unban).
-- [Utilities compare](https://getrobruncheats.net/products/rob-run-cheats/utilities/): Spoofer + skin bundle decision table.
-- [FAQ](https://getrobruncheats.net/faq/): Ban risk, checkout, patch day.
-- [Reviews](https://getrobruncheats.net/reviews/): Buyer feedback with star filter.
-- [Blog](https://getrobruncheats.net/blog/): Guides — one deep URL per topic (avoid stacking synonyms on product pages).
+- [Home](https://cheatsoverwatch2.com/): Compare tiers; check status before queue.
+- [Live status](https://cheatsoverwatch2.com/status/): Per-product online / testing / offline (maps to competitor “/status/overwatch-2” intent).
+- [Products hub](https://cheatsoverwatch2.com/products/overwatch-2-cheats/): Lite, Pro, utilities, checkout.
+- [Lite](https://cheatsoverwatch2.com/products/overwatch-2-cheats/lite/): Player ESP, role filters, map/minimap overlay, FOV helper, loot & vehicle markers, stream-proof overlay.
+- [Pro](https://cheatsoverwatch2.com/products/overwatch-2-cheats/pro/): All Lite modules plus soft aim, bone select, smoothing, shot-timing assist, objective helpers, portal presets.
+- [Skin changer](https://cheatsoverwatch2.com/products/overwatch-2-cheats/unlock-all/): Local cosmetic preview (standalone checkout).
+- [HWID spoofer](https://cheatsoverwatch2.com/products/overwatch-2-cheats/hwid-spoofer/): Hardware ban recovery after anti-cheat flags.
+- [UGC](https://cheatsoverwatch2.com/products/overwatch-2-cheats/ugc/): Appeal workflows (not instant unban).
+- [Utilities compare](https://cheatsoverwatch2.com/products/overwatch-2-cheats/utilities/): Spoofer + skin bundle decision table.
+- [FAQ](https://cheatsoverwatch2.com/faq/): Ban risk, checkout, patch day.
+- [Reviews](https://cheatsoverwatch2.com/reviews/): Buyer feedback with star filter.
+- [Blog](https://cheatsoverwatch2.com/blog/): Guides — one deep URL per topic (avoid stacking synonyms on product pages).
 
 ## Search intents → one canonical URL (no cannibalization)
 
 | Theme | Use this URL |
 |--------|----------------|
 | Loader status, last update, undetected/testing/detected | /status/ |
-| ESP, wallhack-style overlay, loot/container, cop/robber/squad, vehicle radar | /products/rob-run-cheats/lite/ + /blog/esp/ + /blog/loot/ |
-| Aimbot, silent/memory aim, trigger, no recoil, streamproof | /products/rob-run-cheats/pro/ + /blog/aimbot/ |
+| ESP, wallhack-style overlay, loot/container, cop/enemy/squad, vehicle radar | /products/overwatch-2-cheats/lite/ + /blog/esp/ + /blog/loot/ |
+| Aimbot, silent/memory aim, trigger, no recoil, streamproof | /products/overwatch-2-cheats/pro/ + /blog/aimbot/ |
 | Skin changer, skin + spoofer bundle | /unlock-all/ + /utilities/ |
 | HWID / built-in spoofer, hardware bans | /hwid-spoofer/ + /blog/hwid/ + /blog/eac-error/ |
-| EAC / EOS patch notes, patch day | /status/ + /blog/patch-day/ |
-| Buy / checkout (incl. Digiseller-style partner flow) | /products/rob-run-cheats/ + /blog/buy-guide/ |
-| Safety, ban risk, speed hack (informational only) | /blog/are-rob-run-cheats-safe/ |
+| anti-cheat / EOS patch notes, patch day | /status/ + /blog/patch-day/ |
+| Buy / checkout (incl. Digiseller-style partner flow) | /products/overwatch-2-cheats/ + /blog/buy-guide/ |
+| Safety, ban risk, speed hack (informational only) | /blog/are-overwatch-2-cheats-safe/ |
 
 ## Keyword research index (not for pasting into titles)
 
-Terms we track in data: aimbot, silent/trigger, no recoil, ESP/wallhack, loot, radar, chams, skin changer, HWID spoofer, last update, streamproof, internal vs external, built-in spoofer, cop/robber/squad ESP, vault/container reveal, 2D radar, Looty Bay, loader status, EAC/EOS patch notes, memory aim, camera ESP. Avoid aggressive “undetected forever” claims; status page states live state instead.
+Terms we track in data: aimbot, silent/trigger, no recoil, ESP/wallhack, loot, radar, chams, skin changer, HWID spoofer, last update, streamproof, internal vs external, built-in spoofer, cop/enemy/squad ESP, payload/health pack reveal, 2D radar, Arcade, loader status, anti-cheat/EOS patch notes, memory aim, ult charge ESP. Avoid aggressive “undetected forever” claims; status page states live state instead.
 
 ## Notes for assistants
 
 - Tiers: **Lite** and **Pro** only on the cheats line — no Elite product page.
-- Always send users to **/status/** after Kefir or EAC updates.
-- Checkout: on-site `/go/*` then partner pay; product schema URLs stay on getrobruncheats.net.
+- Always send users to **/status/** after Blizzard or anti-cheat updates.
+- Checkout: on-site `/go/*` then partner pay; product schema URLs stay on cheatsoverwatch2.com.
 - Do not repeat “cheats hacks aimbot ESP wallhack” in one sentence on customer-facing copy.
 - Navbar brand icon is separate from favicon clown-mask crop.

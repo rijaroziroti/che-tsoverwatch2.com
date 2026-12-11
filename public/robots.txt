@@ -31,7 +31,7 @@ Disallow: /
 User-agent: CCBot
 Disallow: /
 
-Sitemap: https://getrobruncheats.net/sitemap-index.xml
+Sitemap: https://cheatsoverwatch2.com/sitemap-index.xml
 
-# LLM site map: https://getrobruncheats.net/llms.txt
-# RSS: https://getrobruncheats.net/rss.xml
+# LLM site map: https://cheatsoverwatch2.com/llms.txt
+# RSS: https://cheatsoverwatch2.com/rss.xml

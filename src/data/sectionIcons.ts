@@ -27,9 +27,10 @@ export const toolkitIcons: Record<string, IconName> = {
 
 export const fullToolkitIcons: Record<string, IconName> = {
   gameplay: 'toolkitCombat',
+  vision: 'toolkitVision',
+  match: 'toolkitMapOverlay',
   spoofers: 'toolkitSpoofers',
-  rage: 'toolkitRage',
-  party: 'setupPulse',
+  profiles: 'toolkitProfiles',
   qol: 'toolkitQol',
 };
 

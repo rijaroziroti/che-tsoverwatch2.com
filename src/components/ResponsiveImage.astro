@@ -2,6 +2,7 @@
 import {
   DEFAULT_IMAGE_WIDTHS,
   defaultWebpSrc,
+  isLocalRaster,
   responsiveSrcSet,
 } from '../utils/responsiveImage';
 
@@ -33,7 +34,7 @@ const {
   draggable = false,
 } = Astro.props;
 
-const isRaster = /\.(png|jpe?g|webp)$/i.test(src);
+const isRaster = isLocalRaster(src);
 const srcSet = responsiveSrcSet(src, widths);
 const imgSrc = desktopOnly
   ? 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'

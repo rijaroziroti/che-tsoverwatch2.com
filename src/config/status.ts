@@ -23,43 +23,43 @@ export const STATUS_LABEL: Record<StatusLevel, string> = {
 export const LIVE_STATUS_OVERALL: StatusLevel = 'online';
 
 export const LIVE_STATUS_HEADLINE =
-  'Loader and portal are online for the current Steam ROB RUN build.';
+  'Loader and portal are online for the current Battle.net Overwatch 2 build.';
 
 export const LIVE_STATUS_PRODUCTS: StatusProductLine[] = [
   {
     id: 'lite',
-    name: 'ROB RUN Lite',
+    name: 'Overwatch 2 Lite',
     status: 'online',
     detail: 'Player ESP, map overlay, FOV',
-    href: '/products/rob-run-cheats/lite/',
+    href: '/products/overwatch-2-cheats/lite/',
   },
   {
     id: 'pro',
-    name: 'ROB RUN Pro',
+    name: 'Overwatch 2 Pro',
     status: 'online',
     detail: 'Soft aim + full Lite stack',
-    href: '/products/rob-run-cheats/pro/',
+    href: '/products/overwatch-2-cheats/pro/',
   },
   {
     id: 'skin',
     name: 'Skin Changer',
     status: 'online',
     detail: 'Local cosmetic preview',
-    href: '/products/rob-run-cheats/unlock-all/',
+    href: '/products/overwatch-2-cheats/unlock-all/',
   },
   {
     id: 'hwid',
     name: 'HWID Spoofer',
     status: 'online',
     detail: 'Spoof workflow + portal guide',
-    href: '/products/rob-run-cheats/hwid-spoofer/',
+    href: '/products/overwatch-2-cheats/hwid-spoofer/',
   },
   {
     id: 'ugc',
     name: 'UGC recovery',
     status: 'online',
     detail: 'Appeal workspace tools',
-    href: '/products/rob-run-cheats/ugc/',
+    href: '/products/overwatch-2-cheats/ugc/',
   },
 ];
 

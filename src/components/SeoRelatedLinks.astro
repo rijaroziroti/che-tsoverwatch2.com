@@ -17,22 +17,22 @@ interface Props {
 const defaultLinks: LinkItem[] = [
   { href: '/status/', label: 'Live status before checkout' },
   { href: ROUTES.products, label: 'Open products hub for all tiers' },
-  { href: '/blog/buy-guide/', label: 'How to buy ROB RUN cheats' },
+  { href: '/blog/buy-guide/', label: 'How to buy Overwatch 2 cheats' },
   { href: '/blog/lite-vs-pro/', label: 'Compare Lite vs Pro tiers' },
-  { href: '/blog/patch-day/', label: 'ROB RUN patch-day checklist' },
-  { href: '/products/rob-run-cheats/pro/', label: 'Open Pro soft aim tier' },
-  { href: '/go/skin-changer/', label: 'Buy ROB RUN skin changer' },
-  { href: '/products/rob-run-cheats/utilities/', label: 'HWID UGC unlock utility table' },
+  { href: '/blog/patch-day/', label: 'Overwatch 2 patch-day checklist' },
+  { href: '/products/overwatch-2-cheats/pro/', label: 'Open Pro soft aim tier' },
+  { href: '/go/skin-changer/', label: 'Buy Overwatch 2 skin changer' },
+  { href: '/products/overwatch-2-cheats/utilities/', label: 'HWID UGC unlock utility table' },
   { href: ROUTES.blog, label: 'Read checkout and tier guides' },
   { href: ROUTES.faq, label: 'Open buying FAQ answers' },
   { href: ROUTES.reviews, label: 'See product review scores' },
-  { href: '/about/', label: 'About the ROB RUN Cheats store' },
+  { href: '/about/', label: 'About the Overwatch 2 Cheats store' },
   { href: '/support/', label: 'Open Discord support tickets' },
   { href: '/privacy/', label: 'Read the privacy policy' },
 ];
 
-const { title = 'Shop ROB RUN cheats & guides', links = defaultLinks } = Astro.props;
-const checkout = checkoutPath('robRun');
+const { title = 'Shop Overwatch 2 cheats & guides', links = defaultLinks } = Astro.props;
+const checkout = checkoutPath('overwatch2');
 const checkoutAttrs = externalLinkProps(checkout);
 ---
 

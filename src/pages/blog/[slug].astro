@@ -34,6 +34,8 @@ import { Prose } from '@/components/starwind/prose';
 import BlogPostCta from '../../components/BlogPostCta.astro';
 import { blogPostPath, normalizeInternalPath, ROUTES } from '../../utils/path';
 import { STATUS_VERIFIED_ISO } from '../../config/status';
+import { resolveBlogOgImage } from '../../data/blog/covers';
+import { absoluteAssetUrl } from '../../config/seo';
 
 export function getStaticPaths() {
   return getAllBlogSlugs().map((slug) => ({ params: { slug } }));
@@ -65,10 +67,10 @@ function linkify(text: string): string {
       const normalized = normalizeInternalPath(href);
       return `<a href="${normalized}">${label}</a>`;
     })
-    .replace(/(https:\/\/(?:getrobruncheats\.net|www\.getrobruncheats\.net)[^\s.,;)]*)/g, (_match, url: string) => {
-      const path = url.replace(/^https:\/\/(?:www\.)?getrobruncheats\.net/, '');
+    .replace(/(https:\/\/(?:cheatsoverwatch2\.net|www\.cheatsoverwatch2\.net)[^\s.,;)]*)/g, (_match, url: string) => {
+      const path = url.replace(/^https:\/\/(?:www\.)?cheatsoverwatch2\.net/, '');
       const normalized = normalizeInternalPath(path);
-      const href = normalized.startsWith('http') ? normalized : `https://getrobruncheats.net${normalized}`;
+      const href = normalized.startsWith('http') ? normalized : `https://cheatsoverwatch2.com${normalized}`;
       return `<a href="${href}">${url}</a>`;
     });
 }
@@ -94,17 +96,16 @@ const postFaqs: SiteFaqItem[] | undefined = post.faqs?.map((item, i) => ({
   a: item.a,
 }));
 const blogFaqs = postFaqs?.length ? postFaqs : getBlogFaqs(post.tag, post.slug);
-/** Prefer generated 1200×630 social crop when present. */
-const ogImage = post.image.replace(/\.webp$/i, '-og.webp');
+const ogImage = resolveBlogOgImage(post.image);
 const jsonLd = [
   articleSchema({
     name: post.title,
     description: post.desc,
-    url: post.supportOf ?? postPath,
-    image: post.image,
+    url: postPath,
+    image: absoluteAssetUrl(ogImage),
     datePublished: published,
     dateModified: modified,
-    authorName: post.author ?? 'ROB RUN Cheats Editorial',
+    authorName: post.author ?? 'Overwatch 2 Cheats Editorial',
   }),
   breadcrumbSchema(breadcrumbs),
   ...(postFaqs?.length ? [faqPageSchema(postFaqs)] : []),
@@ -121,8 +122,6 @@ const jsonLd = [
   ogImageHeight={630}
   articlePublishedTime={published}
   articleModifiedTime={modified}
-  canonicalPath={post.supportOf ?? postPath}
-  noindex={Boolean(post.supportOf)}
   jsonLd={jsonLd}
 >
   <article class="py-8 md:py-12">
@@ -143,7 +142,7 @@ const jsonLd = [
           <figure class="blog-article__hero">
             <ResponsiveImage
               src={post.image}
-              alt={post.imageAlt ?? `${post.title} — ROB RUN Cheats ESP and soft aim gameplay screenshot`}
+              alt={post.imageAlt ?? `${post.title} — Overwatch 2 Cheats ESP and soft aim gameplay screenshot`}
               width={960}
               height={540}
               loading="eager"
@@ -152,7 +151,7 @@ const jsonLd = [
               class="w-full object-cover"
             />
             <figcaption class="sr-only">
-              {post.imageAlt ?? `ROB RUN cheats gameplay screenshot for ${post.title}. Shop Lite or Pro at getrobruncheats.net.`}
+              {post.imageAlt ?? `Overwatch 2 cheats gameplay screenshot for ${post.title}. Shop Lite or Pro at cheatsoverwatch2.com.`}
             </figcaption>
           </figure>
 
@@ -162,7 +161,7 @@ const jsonLd = [
               <a href={post.supportOf} class="font-medium text-primary hover:underline">
                 {post.supportOf.replace(/^\/blog\/|\/$/g, '').replace(/-/g, ' ')}
               </a>
-              . This URL is a short support article; search engines use the primary link as canonical.
+              . This page complements that guide for related searches; it uses its own canonical URL.
             </p>
           )}
 
@@ -172,7 +171,7 @@ const jsonLd = [
             <p class="blog-article__context">{contextNote}</p>
             <p class="blog-article__byline">
               <Icon name="users" size={14} />
-              {post.author ?? 'ROB RUN Cheats Editorial'}
+              {post.author ?? 'Overwatch 2 Cheats Editorial'}
               <span class="text-muted-foreground"> · Last verified {STATUS_VERIFIED_ISO}</span>
             </p>
           </header>
@@ -229,26 +228,6 @@ const jsonLd = [
                   />
                 );
               }
-              if (block.type === 'image') {
-                return (
-                  <figure class="blog-article__inline-shot not-prose my-6 overflow-hidden rounded-xl border border-border">
-                    <ResponsiveImage
-                      src={block.src}
-                      alt={block.alt}
-                      width={960}
-                      height={540}
-                      loading="lazy"
-                      sizes="(min-width: 768px) 720px, 100vw"
-                      class="w-full object-cover"
-                    />
-                    {block.caption ? (
-                      <figcaption class="px-3 py-2 text-sm text-muted-foreground">{block.caption}</figcaption>
-                    ) : (
-                      <figcaption class="sr-only">{block.alt}</figcaption>
-                    )}
-                  </figure>
-                );
-              }
               return <p set:html={linkify(block.text)} />;
             })}
           </Prose>
@@ -256,7 +235,7 @@ const jsonLd = [
           <p class="blog-article__outro">{editorOutro}</p>
 
           <nav class="blog-article__actions" aria-label="Continue reading">
-            <Button as="a" href={checkoutPath('robRun')} variant="primary" aria-label={t.ui.checkoutAria}>
+            <Button as="a" href={checkoutPath('overwatch2')} variant="primary" aria-label={t.ui.checkoutAria}>
               Finish article checkout
               <Icon name="arrowRight" size={17} />
             </Button>

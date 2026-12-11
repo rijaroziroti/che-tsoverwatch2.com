@@ -1,7 +1,7 @@
 ---
 import '../styles/live-status.css';
 import { t } from '../i18n';
-import { getPageH1 } from '../config/pageSeo';
+import { getPageH1, getPageH2 } from '../config/pageSeo';
 import { compatibilityIcons, heroStatIcons, heroStatusPills } from '../data/sectionIcons';
 import { heroGameplayImages } from '../data/heroGameplayImages';
 import Icon from './icons/Icon.astro';
@@ -16,6 +16,7 @@ import { ROUTES } from '../utils/path';
 
 const h = t.hero;
 const heroH1 = getPageH1('/') ?? h.title;
+const heroH2 = getPageH2('/') ?? h.heading;
 
 const heroMarqueePills = [
   ...heroStatusPills,
@@ -43,8 +44,7 @@ const heroSlides = heroGameplayImages.map((img) => ({
   <div class="relative mx-auto flex max-w-6xl flex-col justify-center px-5">
     <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
       <div class="w-full max-w-xl space-y-6 text-left md:space-y-7 lg:max-w-2xl">
-        <a href={ROUTES.status} class="hero-status-link" aria-label="Open live status for ROB RUN cheats">
-          <span class="live-marker" data-level={LIVE_STATUS_OVERALL} aria-hidden="true"></span>
+        <a href={ROUTES.status} class="hero-status-link" aria-label="Open live status for Overwatch 2 cheats">
           Check live status · {STATUS_LABEL[LIVE_STATUS_OVERALL]}
         </a>
         <p class="sr-only">{h.eyebrow}</p>
@@ -58,10 +58,9 @@ const heroSlides = heroGameplayImages.map((img) => ({
           </h1>
 
           <h2
-            class="hero-heading-marker text-xl font-semibold normal-case leading-snug tracking-tight text-primary md:text-2xl lg:text-3xl"
+            class="text-xl font-semibold normal-case leading-snug tracking-tight text-primary md:text-2xl lg:text-3xl"
           >
-            <span class="live-marker" data-level={LIVE_STATUS_OVERALL} aria-hidden="true"></span>
-            {h.heading}
+            {heroH2}
           </h2>
         </div>
 
@@ -69,7 +68,7 @@ const heroSlides = heroGameplayImages.map((img) => ({
           {h.subtitle}
         </p>
 
-        <div class="flex flex-wrap items-center justify-start gap-3 sm:gap-4">
+        <div class="hero-cta-row flex flex-wrap items-center justify-start gap-3 sm:gap-4">
           <SlideRevealButton
             href={h.ctaPrimaryHref}
             label={h.ctaPrimary}
@@ -78,6 +77,13 @@ const heroSlides = heroGameplayImages.map((img) => ({
             class="slide-reveal-btn--lg"
             ariaLabel={h.ctaPrimary}
           />
+          <div class="hero-cta-links">
+            <a href={ROUTES.blog} class="hero-cta-links__compare">
+              Compare guides
+              <Icon name="arrowRight" size={15} class="shrink-0" aria-hidden="true" />
+            </a>
+            <a href="/blog/buy-guide/" class="hero-cta-links__guide">Buy guide</a>
+          </div>
         </div>
       </div>
 
@@ -85,6 +91,7 @@ const heroSlides = heroGameplayImages.map((img) => ({
         <ImageSlider
           id="hero-gameplay-slider"
           variant="hero"
+          showNavArrows
           images={heroSlides}
         />
         <div class="grid w-full grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-4 lg:grid-cols-2">

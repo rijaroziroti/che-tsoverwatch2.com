@@ -18,7 +18,11 @@ const checkoutRedirects = Object.fromEntries(
 // trailingSlash is ignored so middleware can 301 unsashed legacy URLs
 // instead of Astro hard-404ing them under trailingSlash:'always'.
 export default defineConfig({
-  site: 'https://getrobruncheats.net',
+  site: 'https://cheatsoverwatch2.com',
+  server: {
+    host: true,
+    port: 4321,
+  },
   redirects: checkoutRedirects,
   trailingSlash: 'ignore',
   compressHTML: true,
@@ -51,7 +55,8 @@ export default defineConfig({
     },
   },
   build: {
-    inlineStylesheets: 'auto',
+    /** External CSS — smaller HTML, cacheable bundles (same UI). */
+    inlineStylesheets: 'never',
     assets: '_astro',
   },
 });

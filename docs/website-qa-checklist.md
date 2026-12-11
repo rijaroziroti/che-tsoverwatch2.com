@@ -16,5 +16,5 @@ Always verify these before shipping site changes. Automated checks: `npm run bui
 
 | CTA | URL |
 |-----|-----|
-| Buy / Get access (cheats) | Partner checkout → ROB RUN product |
+| Buy / Get access (cheats) | Partner checkout → Overwatch 2 product |
 | HWID Spoofer | Partner checkout → HWID Spoofer product |

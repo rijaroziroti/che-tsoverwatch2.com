@@ -1,7 +1,7 @@
-export const SITE_DOMAIN = 'getrobruncheats.net';
+export const SITE_DOMAIN = 'cheatsoverwatch2.com';
 export const SITE_URL = `https://${SITE_DOMAIN}`;
-export const PRODUCT_BASE = '/products/rob-run-cheats/';
-export const TITLE_PREFIX = 'ROB RUN Cheats';
+export const PRODUCT_BASE = '/products/overwatch-2-cheats/';
+export const TITLE_PREFIX = 'Overwatch 2 Cheats';
 export const SUPPORT_EMAIL = `support@${SITE_DOMAIN}`;
 /** Discord invite for support tickets. Override with PUBLIC_DISCORD_URL. */
 export const DISCORD_URL =
